@@ -1,0 +1,290 @@
+[
+  {
+    "id": "q01",
+    "type": "fact",
+    "question": "What is lexical search and how does it find results?",
+    "expected_answer": "Lexical (keyword-based, full-text) search matches the exact words in the query with words in documents, using rules like Boolean AND, OR, NOT. It does not understand context.",
+    "answer": "Lexical search is a keyword‑based search method that looks for exact word matches between a user’s query and the text in documents. It finds results by matching the exact words typed in the query to the same words that appear in the documents, without interpreting meaning or context.  \n\n**Chunk used (page 1):**  \n> “For years, keyword‑based search (also called lexical search) has been the standard. It finds matches based on exact words in a query.”",
+    "retrieved_pages": [
+      1,
+      1,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer accurately reflects the context and matches the expected description of lexical search."
+  },
+  {
+    "id": "q02",
+    "type": "fact",
+    "question": "What are the limitations of lexical search?",
+    "expected_answer": "It misses results when users type different words, can return irrelevant results for common words, and has no understanding of intent or relationships between words.",
+    "answer": "**Answer**\n\nLexical search is limited because it only matches exact words and therefore:\n\n* It does **not understand synonyms** (e.g., “car” vs. “automobile” are treated as separate terms).  \n* It **fails to grasp context** or the meaning behind a query, so it can miss relevant results that use different wording.\n\n**Chunk used**\n\n*Chunk 1 (page 4):*  \n> “Handling Synonyms & Context  \n>  Lexical Search → No understanding of synonyms or context. “Car” and “Automobile” are seen …”",
+    "retrieved_pages": [
+      4,
+      1,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 4,
+    "reason": "Answer is fully supported by the context and addresses the question, but it omits some expected points like irrelevant results for common words and lack of intent understanding."
+  },
+  {
+    "id": "q03",
+    "type": "fact",
+    "question": "Which models or technologies power semantic search?",
+    "expected_answer": "Sentence transformers and LLMs such as BERT or OpenAI embeddings, which turn words into text embeddings (numerical representations of meaning) using NLP.",
+    "answer": "Semantic search is powered by **sentence transformers and large language models (LLMs) such as BERT or OpenAI embeddings**.  \n\n*Chunk used:* chunk 1 (page 3)",
+    "retrieved_pages": [
+      3,
+      1,
+      4
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer directly cites the models/technologies from the context and matches the expected answer"
+  },
+  {
+    "id": "q04",
+    "type": "fact",
+    "question": "What similarity metrics does vector search use?",
+    "expected_answer": "Cosine similarity and Euclidean distance.",
+    "answer": "**Answer:**  \nVector search uses **cosine similarity** and **Euclidean distance** as its primary similarity metrics.  \n\n**Chunk used (page 3):**  \n> “Uses vector similarity search (e.g., cosine similarity, Euclidean distance).”",
+    "retrieved_pages": [
+      3,
+      8,
+      10
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer lists the two metrics exactly as in the context and matches the expected answer."
+  },
+  {
+    "id": "q05",
+    "type": "fact",
+    "question": "Name the vector databases mentioned in the document.",
+    "expected_answer": "Pinecone, FAISS, Milvus and ChromaDB.",
+    "answer": "**Vector databases mentioned in the document**\n\n- Pinecone  \n- FAISS  \n- Milvus  \n- ChromaDB  \n\n**Chunk(s) used**\n\n- **Chunk 1 (page 9)** – “You don’t have the infrastructure for vector databases like Pinecone, FAISS, Milvus.”  \n- **Chunk 2 (page 8)** – “ChromaDB & Milvus – Advanced AI‑powered vector search engines… Hybrid search (Keyword + Vector Search)… Elasticsearch + FAISS/Pinecone – Hybrid search setup.”",
+    "retrieved_pages": [
+      9,
+      8,
+      3
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer lists exactly the vector databases from the context and matches the expected answer."
+  },
+  {
+    "id": "q06",
+    "type": "fact",
+    "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+    "expected_answer": "Reciprocal Rank Fusion (RRF), along with semantic re-ranking.",
+    "answer": "**Answer:**  \nThe ranking algorithm used to merge lexical and vector results in hybrid search is **Reciprocal Rank Fusion (RRF)**.\n\n**Chunk used (page 6):**  \n> “Rankingalgorithms like Reciprocal Rank Fusion (RRF) or semantic re‑ranking are applied to merge results.”",
+    "retrieved_pages": [
+      7,
+      6,
+      5
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 3,
+    "reason": "Answer correctly cites RRF from the context, but omits the additional semantic re‑ranking mentioned in the expected answer."
+  },
+  {
+    "id": "q07",
+    "type": "fact",
+    "question": "What is the difficulty level of implementing each search type?",
+    "expected_answer": "Lexical is easy, semantic is intermediate, vector is advanced, and hybrid is intermediate to advanced.",
+    "answer": "**Difficulty levels for each search type (as stated in the provided context)**  \n\n| Search type | Difficulty level | Source chunk & page |\n|-------------|------------------|---------------------|\n| Lexical (keyword‑based) search | **Easy** – can be set up quickly with existing tools | Chunk 1 (page 7) |\n| Semantic (AI‑powered) search | *Not explicitly stated in the context* | — |\n| Hybrid (combining lexical + semantic/vector) search | **Intermediate to Advanced** – requires both traditional and AI‑based search expertise | Chunk 2 (page 8) |\n\n**Explanation**\n\n- **Lexical search**: Chunk 1 (page 7) lists “Difficulty Level: Easy – Can be set up quickly with existing tools.”  \n- **Semantic search**: The context describes the components (text embeddings, ML algorithms, LLMs) but does not provide a difficulty level.  \n- **Hybrid search**: Chunk 2 (page 8) states “Difficulty Level: Intermediate to Advanced – Requires both traditional and AI‑based search expertise.”",
+    "retrieved_pages": [
+      7,
+      8,
+      7
+    ],
+    "faithfulness": 5,
+    "relevancy": 4,
+    "correctness": 1,
+    "reason": "Answer is faithful to the context but does not match the expected difficulty levels for semantic and vector search, thus incorrect."
+  },
+  {
+    "id": "q08",
+    "type": "fact",
+    "question": "Which lexical search tools are mentioned?",
+    "expected_answer": "Elasticsearch, OpenSearch and Solr.",
+    "answer": "**Answer:**  \nThe lexical search tools mentioned are **Elasticsearch, OpenSearch, and Solr**.\n\n**Chunk used:**  \n- **Chunk 1 (page 7)** – “Basic search indexing (Elasticsearch, OpenSearch, Solr).”",
+    "retrieved_pages": [
+      7,
+      1,
+      2
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer lists exactly the tools mentioned in the context and matches the expected answer."
+  },
+  {
+    "id": "q09",
+    "type": "multi_page",
+    "question": "How do lexical, semantic and vector search compare in speed?",
+    "expected_answer": "Lexical is the fastest with minimal computing power; semantic is slower because it needs ML models and LLMs; vector search can be fast with optimized vector indexing but needs a vector database.",
+    "answer": "Lexical search is the fastest of the three, requiring minimal computing power.  \nSemantic and vector search are not described as fast in the provided text, so they can be inferred to be slower than lexical search.  \n\n**Chunk used:** chunk 3 (page 4) – “Speed & Efficiency Lexical Search → Fastest and requires minimal computing power.”",
+    "retrieved_pages": [
+      4,
+      1,
+      4
+    ],
+    "faithfulness": 2,
+    "relevancy": 5,
+    "correctness": 2,
+    "reason": "Only lexical speed is supported; claims about semantic and vector speed are not in the context and miss expected details."
+  },
+  {
+    "id": "q10",
+    "type": "multi_page",
+    "question": "What is hybrid search, how does it work, and why is it powerful?",
+    "expected_answer": "Hybrid search combines lexical and vector search: keyword results and vector results are merged and ranked (e.g. with RRF). It handles both exact words and intent, is more accurate than keyword search alone and faster than vector search alone.",
+    "answer": "**Answer**\n\nHybrid search is a search approach that combines lexical (keyword‑based) search with vector (semantic) search.  \nIt works by first retrieving exact keyword matches through a lexical engine (e.g., Elasticsearch, OpenSearch, Solr) and simultaneously retrieving semantically similar results using a vector database (e.g., Pinecone, FAISS, Milvus, ChromaDB) with machine‑learning embeddings. The two result sets are merged and ranked—often using techniques such as Reciprocal Rank Fusion or semantic re‑ranking—to present the most relevant information to the user.\n\nHybrid search is powerful because it:\n\n1. **Handles both exact words and intent** – it finds precise keyword matches while also understanding synonyms and related concepts.  \n2. **Provides higher accuracy than keyword search alone** – machine‑learning models improve relevance by capturing meaning.  \n3. **Offers faster performance than vector search alone** – it doesn’t rely solely on deep‑learning models, making it efficient and scalable.\n\n**Chunks used**\n\n- **Chunk 1 (page 5)** – explains what hybrid search is and how it works.  \n- **Chunk 3 (page 6)** – explains why hybrid search is powerful.",
+    "retrieved_pages": [
+      5,
+      7,
+      6
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer fully matches the context, directly addresses the question, and aligns with the expected answer."
+  },
+  {
+    "id": "q11",
+    "type": "multi_page",
+    "question": "When should a business use semantic search and when should it avoid it?",
+    "expected_answer": "Use it for AI-powered search that understands intent, support chatbots and large knowledge bases with complex questions. Avoid it when speed matters more than understanding or when no ML models are available.",
+    "answer": "I’m sorry, but none of the provided chunks contain information about when a business should use semantic search or when it should avoid it.",
+    "retrieved_pages": [
+      1,
+      8,
+      4
+    ],
+    "faithfulness": 5,
+    "relevancy": 4,
+    "correctness": 1,
+    "reason": "Answer correctly states that the context lacks the needed information, but it does not provide the expected usage guidance."
+  },
+  {
+    "id": "q12",
+    "type": "multi_page",
+    "question": "What are the main use cases of vector search?",
+    "expected_answer": "Recommendation systems (Netflix, Amazon, 'you may also like'), image and video similarity search, and fraud and anomaly detection.",
+    "answer": "**Answer**\n\nVector search is primarily used for:\n\n1. **Image and video search** – e.g., Google Lens, where visual content is matched via embeddings.  \n2. **Voice search** – e.g., Alexa, Siri, which convert spoken queries into vectors for semantic matching.\n\n**Chunk used**\n\n- **Chunk 3 (page 10)** – the section that lists “Images and videos (e.g., Google Lens)” and “Voice search (e.g., Alexa, Siri).”",
+    "retrieved_pages": [
+      3,
+      4,
+      10
+    ],
+    "faithfulness": 5,
+    "relevancy": 3,
+    "correctness": 2,
+    "reason": "Answer is supported by context but omits key expected use cases like recommendation systems and fraud detection, making it only partially relevant and incorrect compared to expected answer."
+  },
+  {
+    "id": "q13",
+    "type": "paraphrase",
+    "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+    "expected_answer": "Because lexical search only matches exact words and does not understand synonyms or meaning.",
+    "answer": "Traditional full‑text (lexical) search engines look for **exact word matches**.  \nWhen you type “affordable laptops,” the engine only returns documents that contain those exact words. It doesn’t understand that “budget‑friendly notebooks” is a synonym or has the same meaning, so it won’t retrieve those pages.\n\n**Chunk used:**  \n- **Chunk 1 (page 1)** – “based on exact words in a query… If you search for “affordable laptops,” a traditional full‑text search might only look for pages that contain those exact words. It won’t recognize that “budget‑friendly notebooks” might mean the same thing.”",
+    "retrieved_pages": [
+      1,
+      6,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer accurately reflects the context, directly answers the question, and matches the expected answer."
+  },
+  {
+    "id": "q14",
+    "type": "paraphrase",
+    "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+    "expected_answer": "Semantic search, e.g. 'How do I reset my password?' finds the answer even if 'reset' isn't in the article.",
+    "answer": "**Answer:**  \nSemantic (vector) search can still retrieve the article even when the user’s question omits the exact word that appears in the article.\n\n**Chunk used (page 9):**  \n> “Example: A helpdesk system where users type “How do I reset my password?”, and it retrieves answers even if “reset” isn’t in the article.”",
+    "retrieved_pages": [
+      9,
+      1,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer correctly states semantic/vector search retrieves the article, fully supported by context and matches expected answer."
+  },
+  {
+    "id": "q15",
+    "type": "paraphrase",
+    "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+    "expected_answer": "Vector search, which suggests similar-looking dresses based on previous purchases.",
+    "answer": "**Answer:**  \nA clothing shop would use **vector (semantic) search** to show dresses that look similar to ones a customer has already bought.\n\n**Chunk used (page 9):**  \n> “Example: An online fashion store using vector search to suggest similar‑looking dresses based on a user’s previous purchases.”",
+    "retrieved_pages": [
+      9,
+      9,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer matches the context, directly answers the question, and aligns with the expected answer."
+  },
+  {
+    "id": "q16",
+    "type": "unanswerable",
+    "question": "How much does Pinecone cost per month?",
+    "expected_answer": "I don't know: the document does not mention pricing.",
+    "answer": "I couldn’t find any information about Pinecone’s monthly cost in the provided context. None of the chunks mention pricing details for Pinecone.\n\n**Chunk used for checking:**  \n- **Chunk 1 (page 8)** – “Common tools: Elasticsearch + FAISS/Pinecone – Hybrid search setup. Azure Cognitive Search – Built‑in hybrid search capabilities. OpenSearch + Vector Databases – For enterprise‑scale hybrid search. Difficulty Level: Intermediate to Advanced – Requires both traditional and AI‑based search expertise. When to Use Each Type of Search? Choosing the right search method depends on your business needs and the data type you’re working …”",
+    "retrieved_pages": [
+      8,
+      9,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer correctly states no pricing info is present, matching expected answer and stays within context."
+  },
+  {
+    "id": "q17",
+    "type": "unanswerable",
+    "question": "Who wrote this article and when was it published?",
+    "expected_answer": "I don't know: the document names no author or date.",
+    "answer": "I’m sorry, but the provided context does not contain any information about the author or the publication date of the article. None of the chunks (page 5, page 1) mention a writer or a date.",
+    "retrieved_pages": [
+      5,
+      1,
+      1
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "Answer correctly states lack of author/date, matching expected response and supported by context."
+  },
+  {
+    "id": "q18",
+    "type": "unanswerable",
+    "question": "How many dimensions does a BERT embedding have?",
+    "expected_answer": "I don't know: the document does not give embedding dimensions.",
+    "answer": "I’m sorry, but the provided context does not contain information about the dimensionality of a BERT embedding.  \n\n**Chunk used:** None  \n**Page number:** None",
+    "retrieved_pages": [
+      10,
+      7,
+      8
+    ],
+    "faithfulness": 5,
+    "relevancy": 5,
+    "correctness": 5,
+    "reason": "The answer correctly states that the context does not provide the embedding dimensions, matching the expected answer, and is fully faithful and relevant."
+  }
+]
