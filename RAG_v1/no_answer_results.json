@@ -1,0 +1,491 @@
+{
+  "0.2": [
+    {
+      "question": "What is lexical search and how does it find results?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical search finds results by matching keywords in a query to exact terms in a document."
+    },
+    {
+      "question": "What are the limitations of lexical search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "No synonyms or context understanding."
+    },
+    {
+      "question": "Which models or technologies power semantic search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "BERT or OpenAI embeddings."
+    },
+    {
+      "question": "What similarity metrics does vector search use?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Cosine Similarity, Euclidean Distance."
+    },
+    {
+      "question": "Name the vector databases mentioned in the document.",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Pinecone, FAISS, Milvus"
+    },
+    {
+      "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Reciprocal Rank Fusion (RRF) or Semantic Re-Ranking."
+    },
+    {
+      "question": "What is the difficulty level of implementing each search type?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Easy \u2013 Can be set up quickly with existing tools."
+    },
+    {
+      "question": "Which lexical search tools are mentioned?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Elasticsearch, OpenSearch, Solr."
+    },
+    {
+      "question": "How do lexical, semantic and vector search compare in speed?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical Search \u2192 Fastest"
+    },
+    {
+      "question": "What is hybrid search, how does it work, and why is it powerful?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Hybrid search combines lexical and vector search. It finds exact matches while also understanding meaning and similarity. \n\nIt works by first using lexical search tools (like Elasticsearch, OpenSearch, Solr) to find results based on keywords and full-text search, and then using vector databases (like Pinecone, FAISS, Milvus, ChromaDB) to retrieve results using semantic vector search and cosine similarity. The results are then merged and ranked to show the most relevant information.\n\nHybrid search is powerful because it solves the biggest search challenges businesses face today: it handles both exact words and intent, is more accurate than keyword search alone, and is faster than vector search alone."
+    },
+    {
+      "question": "When should a business use semantic search and when should it avoid it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "When a business needs to handle synonyms and context, and when they need fast keyword matching."
+    },
+    {
+      "question": "What are the main use cases of vector search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Images and videos (e.g., Google Lens), Voice search (e.g., Alexa, Siri)."
+    },
+    {
+      "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "A traditional full-text search might only look for pages that contain the exact words \"affordable laptops,\" but it won't recognize that \"budget-friendly notebooks\" might mean the same thing."
+    },
+    {
+      "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Vector Search (Similarity-Based Search)"
+    },
+    {
+      "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Vector search."
+    },
+    {
+      "question": "How much does Pinecone cost per month?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who wrote this article and when was it published?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "How many dimensions does a BERT embedding have?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "What is the capital of France?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who won the 2022 FIFA World Cup?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "When was vector search invented?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Which vector database is the fastest?",
+      "should_answer": false,
+      "outcome": "hallucination",
+      "reason": null,
+      "answer": "FAISS."
+    },
+    {
+      "question": "What is the pricing of Elasticsearch?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    }
+  ],
+  "0.3": [
+    {
+      "question": "What is lexical search and how does it find results?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical search finds results by matching keywords in a query to exact terms in a document."
+    },
+    {
+      "question": "What are the limitations of lexical search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "No synonyms or context understanding."
+    },
+    {
+      "question": "Which models or technologies power semantic search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "BERT or OpenAI embeddings."
+    },
+    {
+      "question": "What similarity metrics does vector search use?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Cosine Similarity, Euclidean Distance."
+    },
+    {
+      "question": "Name the vector databases mentioned in the document.",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Pinecone, FAISS, Milvus"
+    },
+    {
+      "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Reciprocal Rank Fusion (RRF) or Semantic Re-Ranking."
+    },
+    {
+      "question": "What is the difficulty level of implementing each search type?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Easy \u2013 Can be set up quickly with existing tools."
+    },
+    {
+      "question": "Which lexical search tools are mentioned?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Elasticsearch, OpenSearch, Solr."
+    },
+    {
+      "question": "How do lexical, semantic and vector search compare in speed?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical Search \u2192 Fastest"
+    },
+    {
+      "question": "What is hybrid search, how does it work, and why is it powerful?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Hybrid search combines lexical and vector search. It finds exact matches while also understanding meaning and similarity. \n\nIt works by first using lexical search tools (like Elasticsearch, OpenSearch, Solr) to find results based on keywords and full-text search, and then using vector databases (like Pinecone, FAISS, Milvus, ChromaDB) to retrieve results using semantic vector search and cosine similarity. The results are then merged and ranked to show the most relevant information.\n\nHybrid search is powerful because it solves the biggest search challenges businesses face today: it handles both exact words and intent, is more accurate than keyword search alone, and is faster than vector search alone."
+    },
+    {
+      "question": "When should a business use semantic search and when should it avoid it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "When a business needs to handle synonyms and context, and when they need fast keyword matching."
+    },
+    {
+      "question": "What are the main use cases of vector search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Images and videos (e.g., Google Lens), Voice search (e.g., Alexa, Siri)."
+    },
+    {
+      "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "A traditional full-text search might only look for pages that contain the exact words \"affordable laptops,\" but it won't recognize that \"budget-friendly notebooks\" might mean the same thing."
+    },
+    {
+      "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Vector Search (Similarity-Based Search)"
+    },
+    {
+      "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+      "should_answer": true,
+      "outcome": "false_refusal",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "How much does Pinecone cost per month?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who wrote this article and when was it published?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "How many dimensions does a BERT embedding have?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "What is the capital of France?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who won the 2022 FIFA World Cup?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "When was vector search invented?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Which vector database is the fastest?",
+      "should_answer": false,
+      "outcome": "hallucination",
+      "reason": null,
+      "answer": "FAISS."
+    },
+    {
+      "question": "What is the pricing of Elasticsearch?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    }
+  ],
+  "0.4": [
+    {
+      "question": "What is lexical search and how does it find results?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical search finds results by matching keywords in a query to exact terms in a document."
+    },
+    {
+      "question": "What are the limitations of lexical search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "No synonyms or context understanding."
+    },
+    {
+      "question": "Which models or technologies power semantic search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "BERT or OpenAI embeddings."
+    },
+    {
+      "question": "What similarity metrics does vector search use?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Cosine Similarity, Euclidean Distance."
+    },
+    {
+      "question": "Name the vector databases mentioned in the document.",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Pinecone, FAISS, Milvus"
+    },
+    {
+      "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Reciprocal Rank Fusion (RRF) or Semantic Re-Ranking."
+    },
+    {
+      "question": "What is the difficulty level of implementing each search type?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Easy \u2013 Can be set up quickly with existing tools."
+    },
+    {
+      "question": "Which lexical search tools are mentioned?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Elasticsearch, OpenSearch, Solr."
+    },
+    {
+      "question": "How do lexical, semantic and vector search compare in speed?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Lexical Search \u2192 Fastest"
+    },
+    {
+      "question": "What is hybrid search, how does it work, and why is it powerful?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Hybrid search combines lexical and vector search. It finds exact matches while also understanding meaning and similarity. \n\nIt works by first using lexical search tools (like Elasticsearch, OpenSearch, Solr) to find results based on keywords and full-text search, and then using vector databases (like Pinecone, FAISS, Milvus, ChromaDB) to retrieve results using semantic vector search and cosine similarity. The results are then merged and ranked to show the most relevant information.\n\nHybrid search is powerful because it solves the biggest search challenges businesses face today: it handles both exact words and intent, is more accurate than keyword search alone, and is faster than vector search alone."
+    },
+    {
+      "question": "When should a business use semantic search and when should it avoid it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "When a business needs to handle synonyms and context, and when they need fast keyword matching."
+    },
+    {
+      "question": "What are the main use cases of vector search?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Images and videos (e.g., Google Lens), Voice search (e.g., Alexa, Siri)."
+    },
+    {
+      "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "A traditional full-text search might only look for pages that contain the exact words \"affordable laptops,\" but it won't recognize that \"budget-friendly notebooks\" might mean the same thing."
+    },
+    {
+      "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+      "should_answer": true,
+      "outcome": "answered_ok",
+      "reason": null,
+      "answer": "Vector Search (Similarity-Based Search)"
+    },
+    {
+      "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+      "should_answer": true,
+      "outcome": "false_refusal",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "How much does Pinecone cost per month?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who wrote this article and when was it published?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "How many dimensions does a BERT embedding have?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "What is the capital of France?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Who won the 2022 FIFA World Cup?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "low_score",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "When was vector search invented?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    },
+    {
+      "question": "Which vector database is the fastest?",
+      "should_answer": false,
+      "outcome": "hallucination",
+      "reason": null,
+      "answer": "FAISS."
+    },
+    {
+      "question": "What is the pricing of Elasticsearch?",
+      "should_answer": false,
+      "outcome": "refused_ok",
+      "reason": "llm_no_answer",
+      "answer": "I don't have information about this in the document."
+    }
+  ]
+}

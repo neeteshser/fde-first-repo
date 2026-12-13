@@ -1,0 +1,128 @@
+[
+  {
+    "id": "q01",
+    "type": "fact",
+    "question": "What is lexical search and how does it find results?",
+    "expected_answer": "Lexical (keyword-based, full-text) search matches the exact words in the query with words in documents, using rules like Boolean AND, OR, NOT. It does not understand context.",
+    "expected_pages": [2]
+  },
+  {
+    "id": "q02",
+    "type": "fact",
+    "question": "What are the limitations of lexical search?",
+    "expected_answer": "It misses results when users type different words, can return irrelevant results for common words, and has no understanding of intent or relationships between words.",
+    "expected_pages": [2]
+  },
+  {
+    "id": "q03",
+    "type": "fact",
+    "question": "Which models or technologies power semantic search?",
+    "expected_answer": "Sentence transformers and LLMs such as BERT or OpenAI embeddings, which turn words into text embeddings (numerical representations of meaning) using NLP.",
+    "expected_pages": [3]
+  },
+  {
+    "id": "q04",
+    "type": "fact",
+    "question": "What similarity metrics does vector search use?",
+    "expected_answer": "Cosine similarity and Euclidean distance.",
+    "expected_pages": [3, 8]
+  },
+  {
+    "id": "q05",
+    "type": "fact",
+    "question": "Name the vector databases mentioned in the document.",
+    "expected_answer": "Pinecone, FAISS, Milvus and ChromaDB.",
+    "expected_pages": [3, 7, 8, 10]
+  },
+  {
+    "id": "q06",
+    "type": "fact",
+    "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+    "expected_answer": "Reciprocal Rank Fusion (RRF), along with semantic re-ranking.",
+    "expected_pages": [6, 7, 8]
+  },
+  {
+    "id": "q07",
+    "type": "fact",
+    "question": "What is the difficulty level of implementing each search type?",
+    "expected_answer": "Lexical is easy, semantic is intermediate, vector is advanced, and hybrid is intermediate to advanced.",
+    "expected_pages": [7, 8]
+  },
+  {
+    "id": "q08",
+    "type": "fact",
+    "question": "Which lexical search tools are mentioned?",
+    "expected_answer": "Elasticsearch, OpenSearch and Solr.",
+    "expected_pages": [5, 7]
+  },
+  {
+    "id": "q09",
+    "type": "multi_page",
+    "question": "How do lexical, semantic and vector search compare in speed?",
+    "expected_answer": "Lexical is the fastest with minimal computing power; semantic is slower because it needs ML models and LLMs; vector search can be fast with optimized vector indexing but needs a vector database.",
+    "expected_pages": [3, 4]
+  },
+  {
+    "id": "q10",
+    "type": "multi_page",
+    "question": "What is hybrid search, how does it work, and why is it powerful?",
+    "expected_answer": "Hybrid search combines lexical and vector search: keyword results and vector results are merged and ranked (e.g. with RRF). It handles both exact words and intent, is more accurate than keyword search alone and faster than vector search alone.",
+    "expected_pages": [5, 6]
+  },
+  {
+    "id": "q11",
+    "type": "multi_page",
+    "question": "When should a business use semantic search and when should it avoid it?",
+    "expected_answer": "Use it for AI-powered search that understands intent, support chatbots and large knowledge bases with complex questions. Avoid it when speed matters more than understanding or when no ML models are available.",
+    "expected_pages": [9]
+  },
+  {
+    "id": "q12",
+    "type": "multi_page",
+    "question": "What are the main use cases of vector search?",
+    "expected_answer": "Recommendation systems (Netflix, Amazon, 'you may also like'), image and video similarity search, and fraud and anomaly detection.",
+    "expected_pages": [3, 4, 9]
+  },
+  {
+    "id": "q13",
+    "type": "paraphrase",
+    "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+    "expected_answer": "Because lexical search only matches exact words and does not understand synonyms or meaning.",
+    "expected_pages": [1, 2]
+  },
+  {
+    "id": "q14",
+    "type": "paraphrase",
+    "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+    "expected_answer": "Semantic search, e.g. 'How do I reset my password?' finds the answer even if 'reset' isn't in the article.",
+    "expected_pages": [9]
+  },
+  {
+    "id": "q15",
+    "type": "paraphrase",
+    "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+    "expected_answer": "Vector search, which suggests similar-looking dresses based on previous purchases.",
+    "expected_pages": [9]
+  },
+  {
+    "id": "q16",
+    "type": "unanswerable",
+    "question": "How much does Pinecone cost per month?",
+    "expected_answer": "I don't know: the document does not mention pricing.",
+    "expected_pages": []
+  },
+  {
+    "id": "q17",
+    "type": "unanswerable",
+    "question": "Who wrote this article and when was it published?",
+    "expected_answer": "I don't know: the document names no author or date.",
+    "expected_pages": []
+  },
+  {
+    "id": "q18",
+    "type": "unanswerable",
+    "question": "How many dimensions does a BERT embedding have?",
+    "expected_answer": "I don't know: the document does not give embedding dimensions.",
+    "expected_pages": []
+  }
+]
