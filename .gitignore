@@ -1,2 +1,5 @@
 .venv
 /path
+.env
+
+RAG_v1/GUIDE.md
