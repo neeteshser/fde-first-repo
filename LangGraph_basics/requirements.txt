@@ -1,0 +1,31 @@
+# Python 3.9+
+# install: pip install -r requirements.txt
+
+# LangChain core + integrations
+langchain-core==0.3.86
+langchain-community==0.3.31
+langchain-text-splitters==0.3.11
+langchain-chroma==0.2.6
+langchain-huggingface==0.3.1
+langchain-groq==0.3.8
+langchain-ollama==0.3.10
+
+# vector store, embeddings, PDF
+chromadb==1.5.9
+sentence-transformers==5.1.2
+pypdf==6.21.4
+
+# LLM clients
+groq==0.37.1
+ollama==0.6.5
+
+# config + models
+python-dotenv==1.2.1
+pydantic==2.13.5
+
+# API
+fastapi>=0.115
+uvicorn==0.39.0
+
+# workflow graph
+langgraph==0.6.11
