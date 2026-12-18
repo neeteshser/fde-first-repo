@@ -1,0 +1,48 @@
+{
+  "rag": {
+    "title": "RAG pipeline checklist",
+    "items": [
+      {"step": "Load and clean the source documents", "level": "basic"},
+      {"step": "Pick a chunk size and overlap, and compare at least two strategies", "level": "basic"},
+      {"step": "Use cosine distance in the vector store", "level": "basic"},
+      {"step": "Set a relevance score threshold and refuse below it", "level": "basic"},
+      {"step": "Return sources (page numbers) with every answer", "level": "basic"},
+      {"step": "Build an evaluation set with answerable and unanswerable questions", "level": "advanced"},
+      {"step": "Measure hit rate, precision and recall at k", "level": "advanced"},
+      {"step": "Add a rephrase fallback when the top score is low", "level": "advanced"}
+    ]
+  },
+  "agent": {
+    "title": "Tool-using agent checklist",
+    "items": [
+      {"step": "Write a clear docstring for every tool", "level": "basic"},
+      {"step": "Cap the loop with a max step count", "level": "basic"},
+      {"step": "Tell the agent in the system prompt when to call each tool", "level": "basic"},
+      {"step": "Log every tool call and its result", "level": "basic"},
+      {"step": "Use structured output for parsing steps", "level": "advanced"},
+      {"step": "Expose the agent behind an API with input validation", "level": "advanced"}
+    ]
+  },
+  "mcp_server": {
+    "title": "MCP server checklist",
+    "items": [
+      {"step": "Give every tool a clear name, description and typed inputs", "level": "basic"},
+      {"step": "Validate inputs (length, ranges, allowed values)", "level": "basic"},
+      {"step": "Mark read-only tools with readOnlyHint", "level": "basic"},
+      {"step": "Never print to stdout in a stdio server", "level": "basic"},
+      {"step": "Return clear errors with ToolError instead of crashing", "level": "basic"},
+      {"step": "Test discovery and every tool from a real client", "level": "advanced"},
+      {"step": "Only read from an allow-listed folder", "level": "advanced"}
+    ]
+  },
+  "human_approval": {
+    "title": "Human-in-the-loop checklist",
+    "items": [
+      {"step": "Add a checkpointer so the graph can pause", "level": "basic"},
+      {"step": "Put interrupt() before any action that needs approval", "level": "basic"},
+      {"step": "Handle approve, reject, request changes and invalid input", "level": "basic"},
+      {"step": "Cap review rounds so it cannot loop forever", "level": "basic"},
+      {"step": "Use a database checkpointer so paused runs survive restarts", "level": "advanced"}
+    ]
+  }
+}
