@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+
+  <text x="30" y="34" font-size="17" font-weight="bold" fill="#111827">Case 4 trace before the fix: tool failure, then 6 bad LLM replies (70s, partial)</text>
+  <text x="30" y="56" font-size="12.5" fill="#4b5563">what Langfuse showed: a tree of spans on the left, a timeline on the right (0 to 70s)</text>
+
+  <!-- timeline header -->
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <text x="480" y="84">0s</text><text x="594" y="84">20s</text><text x="709" y="84">40s</text><text x="823" y="84">60s</text>
+  </g>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <line x1="480" y1="90" x2="480" y2="476"/><line x1="594" y1="90" x2="594" y2="476"/>
+    <line x1="709" y1="90" x2="709" y2="476"/><line x1="823" y1="90" x2="823" y2="476"/>
+  </g>
+
+  <!-- rows: name column -->
+  <g font-size="13" fill="#111827">
+    <text x="30" y="110" font-weight="bold">orchestration-run</text>
+    <text x="50" y="140" fill="#6b7280">◆ supervisor -&gt; analyst</text>
+    <text x="50" y="170">1 Requirement Analysis</text>
+    <text x="72" y="198" fill="#1d4ed8">analyst-llm · 314/250 tokens</text>
+    <text x="50" y="228" fill="#b91c1c">2 Knowledge Retrieval · ERROR</text>
+    <text x="50" y="256" fill="#b91c1c">2 Knowledge Retrieval · ERROR (retry)</text>
+    <text x="50" y="286">2 Knowledge Retrieval (fallback)</text>
+    <text x="72" y="314" fill="#047857">keyword_search x3</text>
+    <text x="50" y="344" fill="#b91c1c">3 Solution Design · ERROR</text>
+    <text x="72" y="372" fill="#b45309">designer-llm x3 · WARNING wrong JSON shape</text>
+    <text x="50" y="402" fill="#b91c1c">3 Solution Design · ERROR (retry)</text>
+    <text x="72" y="430" fill="#b45309">designer-llm x3 · WARNING wrong JSON shape</text>
+    <text x="50" y="460" fill="#6b7280">◆ supervisor -&gt; finalize · partial</text>
+  </g>
+
+  <!-- rows: timeline bars (5.71 px per second from x=480) -->
+  <rect x="480" y="99" width="400" height="14" rx="3" fill="#9ca3af"/>
+  <rect x="480" y="159" width="4" height="14" rx="2" fill="#6b7280"/>
+  <rect x="480" y="187" width="4" height="14" rx="2" fill="#3b82f6"/>
+  <rect x="484" y="217" width="3" height="14" rx="1" fill="#ef4444"/>
+  <rect x="487" y="245" width="3" height="14" rx="1" fill="#ef4444"/>
+  <rect x="490" y="275" width="3" height="14" rx="1" fill="#6b7280"/>
+  <rect x="490" y="303" width="3" height="14" rx="1" fill="#10b981"/>
+  <rect x="493" y="333" width="193" height="14" rx="3" fill="#ef4444"/>
+  <rect x="493" y="361" width="193" height="14" rx="3" fill="#f59e0b"/>
+  <rect x="686" y="391" width="194" height="14" rx="3" fill="#ef4444"/>
+  <rect x="686" y="419" width="194" height="14" rx="3" fill="#f59e0b"/>
+  <g font-size="11.5" fill="#111827">
+    <text x="590" y="344" text-anchor="middle" fill="#ffffff" font-weight="bold">33.8s</text>
+    <text x="783" y="402" text-anchor="middle" fill="#ffffff" font-weight="bold">35.4s</text>
+    <text x="500" y="198" fill="#374151">0.7s</text>
+    <text x="500" y="314" fill="#374151">0.03s, fallback worked</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#374151">
+    <rect x="30" y="494" width="12" height="12" fill="#ef4444"/><text x="48" y="505">stage failed (ERROR)</text>
+    <rect x="190" y="494" width="12" height="12" fill="#f59e0b"/><text x="208" y="505">LLM reply unusable (WARNING)</text>
+    <rect x="400" y="494" width="12" height="12" fill="#3b82f6"/><text x="418" y="505">LLM call (generation)</text>
+    <rect x="570" y="494" width="12" height="12" fill="#10b981"/><text x="588" y="505">tool call (retriever)</text>
+    <text x="730" y="505">◆ supervisor event</text>
+  </g>
+
+  <!-- after box -->
+  <rect x="30" y="524" width="840" height="56" rx="8" fill="#ecfdf5" stroke="#047857"/>
+  <text x="46" y="547" font-size="13.5" font-weight="bold" fill="#064e3b">After the fix: the answer was inside "properties", so unwrap it instead of retrying</text>
+  <text x="46" y="568" font-size="12.5" fill="#065f46">case 4: complete in 2.7s with 2 LLM calls (was partial, 70s, 7 calls) · all 5 cases: $0.00355 → $0.00142, 16 → 10 LLM calls</text>
+</svg>

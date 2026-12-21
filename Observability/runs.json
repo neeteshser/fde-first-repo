@@ -1,0 +1,42 @@
+[
+  {
+    "case": "Design: normal path",
+    "status": "complete",
+    "trace_id": "d89bcf352af0b49b33f01ffc8fbce845",
+    "started": "2026-12-21T19:32:10.082357+00:00",
+    "seconds": 14.6,
+    "url": "https://us.cloud.langfuse.com/project/cmxxkjlwv01vrad0elyhg7c3e/traces/d89bcf352af0b49b33f01ffc8fbce845"
+  },
+  {
+    "case": "Question: normal path",
+    "status": "complete",
+    "trace_id": "dbc75fe0bc21082e66563ac1c5c20a86",
+    "started": "2026-12-21T19:32:25.762623+00:00",
+    "seconds": 3.1,
+    "url": "https://us.cloud.langfuse.com/project/cmxxkjlwv01vrad0elyhg7c3e/traces/dbc75fe0bc21082e66563ac1c5c20a86"
+  },
+  {
+    "case": "Off-topic",
+    "status": "off_topic",
+    "trace_id": "4d1fab0d4618ef3564d8f2e5ea6bed99",
+    "started": "2026-12-21T19:32:28.885071+00:00",
+    "seconds": 1.0,
+    "url": "https://us.cloud.langfuse.com/project/cmxxkjlwv01vrad0elyhg7c3e/traces/4d1fab0d4618ef3564d8f2e5ea6bed99"
+  },
+  {
+    "case": "Tool failure -> fallback",
+    "status": "complete",
+    "trace_id": "0c0d3dc2b0dff098cefbbe4e0d2fa015",
+    "started": "2026-12-21T19:32:29.877397+00:00",
+    "seconds": 3.3,
+    "url": "https://us.cloud.langfuse.com/project/cmxxkjlwv01vrad0elyhg7c3e/traces/0c0d3dc2b0dff098cefbbe4e0d2fa015"
+  },
+  {
+    "case": "LLM timeout -> partial",
+    "status": "partial",
+    "trace_id": "2727640d9f3052c5f8cc3fea6d1cceae",
+    "started": "2026-12-21T19:32:33.153262+00:00",
+    "seconds": 6.2,
+    "url": "https://us.cloud.langfuse.com/project/cmxxkjlwv01vrad0elyhg7c3e/traces/2727640d9f3052c5f8cc3fea6d1cceae"
+  }
+]
