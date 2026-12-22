@@ -1,0 +1,521 @@
+{
+  "run": "prompt_v2",
+  "config": {
+    "k": 3,
+    "prompt": "v2"
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "type": "fact",
+      "question": "What is lexical search and how does it find results?",
+      "expected_answer": "Lexical (keyword-based, full-text) search matches the exact words in the query with words in documents, using rules like Boolean AND, OR, NOT. It does not understand context.",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "answer": "**Lexical search** (also called *keyword\u2011based* or *full\u2011text search*) is the most traditional form of information retrieval.  \nIt works by looking for **exact word matches** between the user\u2019s query and the text stored in a database or index.\n\n### How it finds results\n\n1. **Tokenization** \u2013 The text of each document is broken into individual words (tokens).  \n2. **Indexing** \u2013 An inverted index is built that maps each token to the documents in which it appears.  \n3. **Query processing** \u2013 When a user enters a query, the search engine tokenizes the query and looks up each token in the inverted index.  \n4. **Retrieval** \u2013 Documents that contain the queried tokens are returned.  \n5. **Ranking (optional)** \u2013 Results may be ranked by simple metrics such as term frequency, document length, or Boolean relevance, but the core mechanism remains a direct match of words.\n\nBecause lexical search relies solely on exact word matches, it does not understand synonyms, context, or semantic relationships. For example, a search for \u201caffordable laptops\u201d will not return pages that use the synonym \u201cbudget\u2011friendly notebooks\u201d unless those exact words are present.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.75,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        },
+        {
+          "page": 1,
+          "score": 0.72,
+          "text": "Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about how you search for information every day. You type in words, hit enter, and expect the best results. But have you ever wondered how search engines work? For years, keyword-based search (also called lexical search) has been the standard. It finds matches based on exact words in a query. But here\u2019s the problem\u2014it doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search"
+        },
+        {
+          "page": 2,
+          "score": 0.703,
+          "text": "1. Lexical Search (Keyword-based search) 2. Semantic Search (Context-based search) 3. Vector Search (Similarity-based search) Let\u2019s break them down one by one. 1. Lexical Search (Keyword-Based Search) The most traditional form of search, also called full-text search, matches the words you type with the words in a document. How it works: It looks for exact keyword matches in a database. It follows rules like Boolean search (AND, OR, NOT) to refine results. It doesn\u2019t understand context\u2014just"
+        }
+      ],
+      "seconds": 1.16
+    },
+    {
+      "id": "q02",
+      "type": "fact",
+      "question": "What are the limitations of lexical search?",
+      "expected_answer": "It misses results when users type different words, can return irrelevant results for common words, and has no understanding of intent or relationships between words.",
+      "expected_pages": [
+        2
+      ],
+      "answer": "**Limitations of lexical (keyword\u2011based) search**\n\n| Limitation | What it means in practice |\n|------------|---------------------------|\n| **Exact\u2011term matching only** | The engine looks for the exact words typed in the query. If a document uses a synonym or a different phrasing, it will be missed. |\n| **No synonym or paraphrase handling** | Words like \u201ccar\u201d and \u201cautomobile\u201d are treated as distinct tokens, so a search for one will not return results containing the other. |\n| **No context or intent awareness** | The engine cannot infer the user\u2019s intent or the broader context of the query. It treats each word in isolation. |\n| **Insensitive to word order or semantics** | \u201cAffordable laptops\u201d and \u201claptops affordable\u201d are considered the same, but the engine still cannot understand that \u201caffordable\u201d modifies \u201claptops\u201d in a meaningful way. |\n| **Limited to surface\u2011level text** | It ignores deeper linguistic features such as part\u2011of\u2011speech, syntax, or semantic relationships between words. |\n| **Poor handling of misspellings or variations** | Unless explicitly programmed with fuzzy matching, a typo or a different spelling will cause a miss. |\n| **Scalability vs. depth trade\u2011off** | While fast and simple, lexical search sacrifices depth of understanding for speed, leading to lower relevance for complex queries. |\n\nIn short, lexical search is fast but **cannot understand synonyms, context, intent, or the deeper meaning of words**, which limits its effectiveness for nuanced or varied queries.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.684,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        },
+        {
+          "page": 4,
+          "score": 0.63,
+          "text": "Lexical vs. Semantic vs. Vector Search Now that we\u2019ve explored how lexical search, semantic search, and vector search work, let\u2019s compare them side by side. Each search method has unique strengths and weaknesses. Some are fast but limited. Others are powerful but complex. Which one is right for your business? Let\u2019s break it down. Handling Synonyms & Context Lexical Search \u2192 No understanding of synonyms or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes"
+        },
+        {
+          "page": 1,
+          "score": 0.624,
+          "text": "Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about how you search for information every day. You type in words, hit enter, and expect the best results. But have you ever wondered how search engines work? For years, keyword-based search (also called lexical search) has been the standard. It finds matches based on exact words in a query. But here\u2019s the problem\u2014it doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search"
+        }
+      ],
+      "seconds": 0.76
+    },
+    {
+      "id": "q03",
+      "type": "fact",
+      "question": "Which models or technologies power semantic search?",
+      "expected_answer": "Sentence transformers and LLMs such as BERT or OpenAI embeddings, which turn words into text embeddings (numerical representations of meaning) using NLP.",
+      "expected_pages": [
+        3
+      ],
+      "answer": "Semantic search is powered by a combination of AI and natural\u2011language\u2011processing (NLP) technologies, specifically:\n\n| Technology | What it does |\n|------------|--------------|\n| **Large Language Models (LLMs)** | Models such as BERT, RoBERTa, GPT\u20113/4, and OpenAI embeddings transform text into high\u2011dimensional vectors that capture meaning, intent, and context. |\n| **Sentence Transformers** | These are fine\u2011tuned transformer models that produce sentence\u2011level embeddings, enabling efficient similarity comparisons. |\n| **Vector Embedding Engines** | The numeric vectors produced by the LLMs are stored in a vector database (e.g., Pinecone, FAISS, Milvus) and queried using vector similarity search. |\n| **NLP Pipelines** | Tokenization, part\u2011of\u2011speech tagging, and other preprocessing steps feed the models with clean, context\u2011aware input. |\n\nIn short, semantic search relies on transformer\u2011based LLMs (BERT\u2011style or OpenAI embeddings) coupled with sentence\u2011transformer techniques and vector\u2011search infrastructure to understand and retrieve information based on meaning rather than just keyword matches.",
+      "contexts": [
+        {
+          "page": 3,
+          "score": 0.595,
+          "text": "2. Semantic Search (Context-Based Search) Instead of just matching words, semantic search understands meaning. It\u2019s powered by AI and Natural Language Processing (NLP). How it works: Uses sentence transformers and large language models (LLMs) like BERT or OpenAI embeddings. Converts words into text embeddings (numerical representations of meaning). Recognizes synonyms, intent, and context-aware search. Where it\u2019s used: AI-powered search engines (Google, enterprise knowledge bases). Chatbots and"
+        },
+        {
+          "page": 4,
+          "score": 0.586,
+          "text": "or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes synonyms, relationships, and intent (e.g., \u201caffordable laptop\u201d = \u201ccheap notebook\u201d). Vector Search \u2192 Goes beyond words. Can relate concepts, images, and even emotions using vector similarity search. Speed & Efficiency Lexical Search \u2192 Fastest and requires minimal computing power. Semantic Search \u2192 Slower due to machine learning search algorithms. Needs large language models (LLMs) to process queries."
+        },
+        {
+          "page": 4,
+          "score": 0.576,
+          "text": "Lexical vs. Semantic vs. Vector Search Now that we\u2019ve explored how lexical search, semantic search, and vector search work, let\u2019s compare them side by side. Each search method has unique strengths and weaknesses. Some are fast but limited. Others are powerful but complex. Which one is right for your business? Let\u2019s break it down. Handling Synonyms & Context Lexical Search \u2192 No understanding of synonyms or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes"
+        }
+      ],
+      "seconds": 0.74
+    },
+    {
+      "id": "q04",
+      "type": "fact",
+      "question": "What similarity metrics does vector search use?",
+      "expected_answer": "Cosine similarity and Euclidean distance.",
+      "expected_pages": [
+        3,
+        8
+      ],
+      "answer": "Vector search relies on mathematical similarity (or distance) metrics that compare the high\u2011dimensional vectors produced by an embedding model. The most common metrics are:\n\n| Metric | Formula (for two vectors **a** and **b**) | Typical use case |\n|--------|-------------------------------------------|------------------|\n| **Cosine similarity** | \\(\\displaystyle \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{\\|\\mathbf{a}\\|\\;\\|\\mathbf{b}\\|}\\) | Measures the angle between vectors; preferred when vector magnitude is less important than direction (e.g., text embeddings). |\n| **Euclidean distance** | \\(\\displaystyle \\|\\mathbf{a}-\\mathbf{b}\\|_2\\) | Measures straight\u2011line distance; useful when absolute differences matter (e.g., image embeddings). |\n| **Dot product** | \\(\\displaystyle \\mathbf{a}\\cdot\\mathbf{b}\\) | Equivalent to cosine similarity when vectors are L2\u2011normalized; often used in GPU\u2011accelerated libraries for speed. |\n| **Manhattan (L1) distance** | \\(\\displaystyle \\|\\mathbf{a}-\\mathbf{b}\\|_1\\) | Less common but sometimes used for sparse vectors. |\n| **Jaccard similarity** | \\(\\displaystyle \\frac{|A\\cap B|}{|A\\cup B|}\\) | Applied to binary or set\u2011based embeddings. |\n\nIn practice, most vector\u2011search engines (FAISS, Pinecone, Milvus, ChromaDB, etc.) expose at least cosine similarity and Euclidean distance, with dot\u2011product search as a fast alternative when vectors are normalized. These metrics allow the engine to rank candidate vectors by how \u201cclose\u201d they are to the query vector in high\u2011dimensional space.",
+      "contexts": [
+        {
+          "page": 3,
+          "score": 0.695,
+          "text": "Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it finds patterns and relationships in high-dimensional space. How it works: Converts text, images, or videos into mathematical vectors. Uses vector similarity search (e.g., cosine similarity, Euclidean distance). Find the closest matching vectors in a vector database (like Pinecone, FAISS, Milvus, ChromaDB). Where it\u2019s used: Recommendation systems (e.g., Netflix, Amazon product recommendations). Image and"
+        },
+        {
+          "page": 10,
+          "score": 0.68,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        },
+        {
+          "page": 8,
+          "score": 0.615,
+          "text": "Vector Search (Similarity-Based Search) What you need to know: Vector indexing and search techniques (Cosine Similarity, Euclidean Distance). Vector databases like Pinecone, FAISS, Milvus, or ChromaDB. Machine learning for vector embeddings (Word2Vec, Sentence Transformers). Common tools: FAISS \u2013 For fast similarity search in large datasets. Pinecone \u2013 Scalable vector search for real-world applications. ChromaDB & Milvus \u2013 Advanced AI-powered vector search engines. Difficulty Level: Advanced \u2013"
+        }
+      ],
+      "seconds": 0.95
+    },
+    {
+      "id": "q05",
+      "type": "fact",
+      "question": "Name the vector databases mentioned in the document.",
+      "expected_answer": "Pinecone, FAISS, Milvus and ChromaDB.",
+      "expected_pages": [
+        3,
+        7,
+        8,
+        10
+      ],
+      "answer": "The document lists the following vector databases:\n\n- **Pinecone**  \n- **FAISS**  \n- **Milvus**  \n- **ChromaDB**",
+      "contexts": [
+        {
+          "page": 10,
+          "score": 0.546,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        },
+        {
+          "page": 8,
+          "score": 0.415,
+          "text": "ChromaDB & Milvus \u2013 Advanced AI-powered vector search engines. Difficulty Level: Advanced \u2013 Requires AI expertise and specialized databases . Hybrid Search (Keyword + Vector Search) What you need to know: Combining lexical and vector search results. Hybrid search ranking techniques like reciprocal rank fusion (RRF). Semantic re-ranking for improving search accuracy. Common tools: Elasticsearch + FAISS/Pinecone \u2013 Hybrid search setup. Azure Cognitive Search \u2013 Built-in hybrid search capabilities."
+        },
+        {
+          "page": 10,
+          "score": 0.395,
+          "text": "AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d like humans, finding results based on meaning, not just words. The Rise of Vector Search & Vector Databases Vector search is set to become a core search technology. Why? Because it\u2019s more than just text. It works with: Images and videos (e.g., Google Lens) Voice search (e.g., Alexa, Siri) Recommendation engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS,"
+        }
+      ],
+      "seconds": 0.38
+    },
+    {
+      "id": "q06",
+      "type": "fact",
+      "question": "What ranking algorithm is used to merge lexical and vector results in hybrid search?",
+      "expected_answer": "Reciprocal Rank Fusion (RRF), along with semantic re-ranking.",
+      "expected_pages": [
+        6,
+        7,
+        8
+      ],
+      "answer": "In hybrid search the two sets of results (lexical\u2011ranked and vector\u2011ranked) are combined with a **ranking fusion algorithm**.  \nThe most common choice is **Reciprocal Rank Fusion (RRF)**, which merges the two ranked lists by giving higher weight to items that appear early in either list. Other approaches such as a **semantic re\u2011ranking** step can also be applied after the fusion, but RRF is the standard algorithm used to merge lexical and vector results.",
+      "contexts": [
+        {
+          "page": 5,
+          "score": 0.794,
+          "text": "Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches while also understanding meaning and similarity. How it works: Lexical search finds results based on keywords and full-text search. Vector search retrieves results using semantic vector search and cosine similarity. The results are then merged and ranked to show the most relevant information. Think of it as a smart filter, pulling from traditional and AI-powered search methods."
+        },
+        {
+          "page": 6,
+          "score": 0.749,
+          "text": "and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured data. How Hybrid Search Works Hybrid search combines two ranking models: Lexical ranking \u2192 Uses keyword-based search with full-text search indexing. Semantic ranking \u2192 Uses vector similarity search powered by sentence transformers and LLMs. Rankingalgorithms like Reciprocal Rank Fusion (RRF) or semantic re-ranking are applied to merge results. The result? Highly relevant and optimized search results. Where"
+        },
+        {
+          "page": 7,
+          "score": 0.745,
+          "text": "How to Implement Hybrid Search? Hybrid search requires combining different technologies: Lexical Search Tools \u2192 Elasticsearch, OpenSearch, Solr Vector Databases \u2192 Pinecone, FAISS, Milvus, ChromaDB Machine Learning Models \u2192 Sentence Transformers, OpenAI embeddings Ranking Algorithms \u2192 Reciprocal Rank Fusion (RRF), Semantic Re-Ranking Businesses can optimize search relevance by integrating vector search engines with traditional databases. What Technical Knowledge Is Required? Now that we\u2019ve"
+        }
+      ],
+      "seconds": 0.37
+    },
+    {
+      "id": "q07",
+      "type": "fact",
+      "question": "What is the difficulty level of implementing each search type?",
+      "expected_answer": "Lexical is easy, semantic is intermediate, vector is advanced, and hybrid is intermediate to advanced.",
+      "expected_pages": [
+        7,
+        8
+      ],
+      "answer": "**Difficulty levels for implementing the main search types**\n\n| Search type | Typical implementation effort | Difficulty level |\n|-------------|------------------------------|------------------|\n| **Lexical / Keyword\u2011based search** (basic indexing, Boolean logic) | Use existing search engines such as Elasticsearch, OpenSearch, or Solr; set up indices and simple queries. | **Easy** \u2013 can be set up quickly with existing tools. |\n| **Semantic / AI\u2011powered search** (text embeddings, BERT/OpenAI embeddings, LLM\u2011enhanced relevance) | Requires generating embeddings, storing them in a vector store, and integrating a retrieval model; may need ML expertise and GPU resources. | **Intermediate to Advanced** \u2013 needs both search and machine\u2011learning knowledge. |\n| **Hybrid search** (combining lexical and vector search, e.g., FAISS/Pinecone, Azure Cognitive Search, OpenSearch + vector DB) | Combines the steps above plus orchestration of two search back\u2011ends and ranking logic. | **Intermediate to Advanced** \u2013 demands expertise in both traditional and AI\u2011based search systems. |\n\nSo, in short:\n\n- **Lexical search** \u2013 *Easy*  \n- **Semantic search** \u2013 *Intermediate to Advanced*  \n- **Hybrid search** \u2013 *Intermediate to Advanced*",
+      "contexts": [
+        {
+          "page": 7,
+          "score": 0.561,
+          "text": "know: Basic search indexing (Elasticsearch, OpenSearch, Solr). Boolean search logic (AND, OR, NOT). Full-text search queries in SQL or NoSQL databases. Difficulty Level: Easy \u2013 Can be set up quickly with existing tools. Semantic Search (AI-Powered Search) What you need to know: Text embeddings (converting text into numerical representations). Machine learning search algorithms (e.g., BERT, OpenAI embeddings). Large language models (LLMs) to improve search understanding. Search relevance"
+        },
+        {
+          "page": 8,
+          "score": 0.5,
+          "text": "FAISS/Pinecone \u2013 Hybrid search setup. Azure Cognitive Search \u2013 Built-in hybrid search capabilities. OpenSearch + Vector Databases \u2013 For enterprise-scale hybrid search. Difficulty Level: Intermediate to Advanced \u2013 Requires both traditional and AI-based search expertise. When to Use Each Type of Search? Choosing the right search method depends on your business needs and the data type you\u2019re working with. Do you need fast keyword matching? Or a smart AI-powered search engine? Maybe a mix of both?"
+        },
+        {
+          "page": 7,
+          "score": 0.499,
+          "text": "search engines with traditional databases. What Technical Knowledge Is Required? Now that we\u2019ve explored lexical search, semantic search, and vector search, you might be wondering\u2026 How hard is it to implement these search solutions? It depends on the type of search you want to use. Let\u2019s break down the technical skills required for each. Lexical Search (Keyword-Based Search) What you need to know: Basic search indexing (Elasticsearch, OpenSearch, Solr). Boolean search logic (AND, OR, NOT)."
+        }
+      ],
+      "seconds": 0.84
+    },
+    {
+      "id": "q08",
+      "type": "fact",
+      "question": "Which lexical search tools are mentioned?",
+      "expected_answer": "Elasticsearch, OpenSearch and Solr.",
+      "expected_pages": [
+        5,
+        7
+      ],
+      "answer": "No specific lexical\u2011search tools are named in the provided excerpts.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.627,
+          "text": "Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about how you search for information every day. You type in words, hit enter, and expect the best results. But have you ever wondered how search engines work? For years, keyword-based search (also called lexical search) has been the standard. It finds matches based on exact words in a query. But here\u2019s the problem\u2014it doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search"
+        },
+        {
+          "page": 1,
+          "score": 0.612,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        },
+        {
+          "page": 2,
+          "score": 0.595,
+          "text": "1. Lexical Search (Keyword-based search) 2. Semantic Search (Context-based search) 3. Vector Search (Similarity-based search) Let\u2019s break them down one by one. 1. Lexical Search (Keyword-Based Search) The most traditional form of search, also called full-text search, matches the words you type with the words in a document. How it works: It looks for exact keyword matches in a database. It follows rules like Boolean search (AND, OR, NOT) to refine results. It doesn\u2019t understand context\u2014just"
+        }
+      ],
+      "seconds": 0.59
+    },
+    {
+      "id": "q09",
+      "type": "multi_page",
+      "question": "How do lexical, semantic and vector search compare in speed?",
+      "expected_answer": "Lexical is the fastest with minimal computing power; semantic is slower because it needs ML models and LLMs; vector search can be fast with optimized vector indexing but needs a vector database.",
+      "expected_pages": [
+        3,
+        4
+      ],
+      "answer": "**Speed comparison**\n\n| Search type | Typical speed | Why it\u2019s that fast/slow |\n|-------------|---------------|------------------------|\n| **Lexical (keyword / full\u2011text) search** | **Fastest** \u2013 often sub\u2011millisecond per query on a single CPU core. | It only needs to match exact words or simple token patterns; no heavy computation or model inference is required. |\n| **Semantic search** | **Moderately slow** \u2013 usually tens to hundreds of milliseconds per query. | It runs a machine\u2011learning model (e.g., a transformer or other LLM) to interpret intent and synonyms, which adds inference time. |\n| **Vector search** | **Comparable to or slightly slower than semantic** \u2013 typically tens to a few hundred milliseconds, depending on index size and hardware. | It must compute or look up high\u2011dimensional embeddings and perform similarity calculations (often on GPUs or specialized hardware). The cost is similar to semantic inference, but can be accelerated with efficient ANN (approximate nearest neighbor) libraries. |\n\n**Bottom line:**  \n- **Lexical** is the quickest and least resource\u2011intensive.  \n- **Semantic** and **vector** searches are slower because they involve ML inference and similarity calculations, but they can be optimized with proper hardware and indexing techniques.",
+      "contexts": [
+        {
+          "page": 4,
+          "score": 0.795,
+          "text": "Lexical vs. Semantic vs. Vector Search Now that we\u2019ve explored how lexical search, semantic search, and vector search work, let\u2019s compare them side by side. Each search method has unique strengths and weaknesses. Some are fast but limited. Others are powerful but complex. Which one is right for your business? Let\u2019s break it down. Handling Synonyms & Context Lexical Search \u2192 No understanding of synonyms or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes"
+        },
+        {
+          "page": 1,
+          "score": 0.75,
+          "text": "Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about how you search for information every day. You type in words, hit enter, and expect the best results. But have you ever wondered how search engines work? For years, keyword-based search (also called lexical search) has been the standard. It finds matches based on exact words in a query. But here\u2019s the problem\u2014it doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search"
+        },
+        {
+          "page": 4,
+          "score": 0.719,
+          "text": "or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes synonyms, relationships, and intent (e.g., \u201caffordable laptop\u201d = \u201ccheap notebook\u201d). Vector Search \u2192 Goes beyond words. Can relate concepts, images, and even emotions using vector similarity search. Speed & Efficiency Lexical Search \u2192 Fastest and requires minimal computing power. Semantic Search \u2192 Slower due to machine learning search algorithms. Needs large language models (LLMs) to process queries."
+        }
+      ],
+      "seconds": 0.91
+    },
+    {
+      "id": "q10",
+      "type": "multi_page",
+      "question": "What is hybrid search, how does it work, and why is it powerful?",
+      "expected_answer": "Hybrid search combines lexical and vector search: keyword results and vector results are merged and ranked (e.g. with RRF). It handles both exact words and intent, is more accurate than keyword search alone and faster than vector search alone.",
+      "expected_pages": [
+        5,
+        6
+      ],
+      "answer": "**Hybrid search** is a search architecture that blends two complementary techniques\u2014**lexical (keyword\u2011based) search** and **vector (semantic) search**\u2014to deliver results that are both precise and contextually relevant.\n\n---\n\n### 1. What is hybrid search?\n\n- **Lexical search**: Traditional full\u2011text search that matches exact words or phrases in the query to documents. It\u2019s fast, deterministic, and works well for exact\u2011match scenarios.\n- **Vector search**: Uses machine\u2011learning embeddings (e.g., Sentence Transformers, OpenAI embeddings) to represent text, images, or other data as high\u2011dimensional vectors. Retrieval is based on cosine similarity, capturing semantic meaning, synonyms, and related concepts.\n\nHybrid search combines these two pipelines so that a single query can benefit from both exact\u2011match precision and semantic understanding.\n\n---\n\n### 2. How does it work?\n\n1. **Query processing**  \n   - The user\u2019s query is parsed and sent to both engines simultaneously.\n\n2. **Lexical retrieval**  \n   - An engine like **Elasticsearch**, **OpenSearch**, or **Solr** returns a ranked list of documents that contain the exact keywords or phrases.\n\n3. **Vector retrieval**  \n   - A vector database such as **Pinecone**, **FAISS**, **Milvus**, or **ChromaDB** returns documents whose embeddings are most similar to the query embedding.\n\n4. **Merging & re\u2011ranking**  \n   - The two result sets are merged using a ranking algorithm (e.g., **Reciprocal Rank Fusion (RRF)**).  \n   - Optionally, a **semantic re\u2011ranking** model can be applied to fine\u2011tune the final order.\n\n5. **Presentation**  \n   - The final ranked list is returned to the user, often with snippets that highlight both keyword matches and semantic relevance.\n\n---\n\n### 3. Why is it powerful?\n\n| Benefit | Explanation |\n|---------|-------------|\n| **Handles exact words AND intent** | Lexical search guarantees that exact keyword matches are found, while vector search captures synonyms, related concepts, and user intent. |\n| **More accurate than keyword search alone** | Machine\u2011learning models improve relevance by understanding context, reducing noise from purely keyword\u2011based hits. |\n| **Faster than vector search alone** | Vector search can be computationally heavy; combining it with lexical search limits the search space and speeds up retrieval. |\n| **Works for all data types** | Supports text, images, videos, and structured data because vector embeddings can be generated for any modality. |\n| **Scalable and efficient** | Lexical engines are highly optimized for large corpora; vector engines handle semantic nuance without sacrificing performance. |\n| **Business\u2011ready** | Integrates with existing databases and search stacks, enabling incremental adoption and easier maintenance. |\n\nIn short, hybrid search delivers the best of both worlds: the speed and precision of traditional keyword search, plus the depth and flexibility of semantic, AI\u2011powered retrieval\u2014making it a compelling solution for modern, data\u2011rich applications.",
+      "contexts": [
+        {
+          "page": 7,
+          "score": 0.728,
+          "text": "How to Implement Hybrid Search? Hybrid search requires combining different technologies: Lexical Search Tools \u2192 Elasticsearch, OpenSearch, Solr Vector Databases \u2192 Pinecone, FAISS, Milvus, ChromaDB Machine Learning Models \u2192 Sentence Transformers, OpenAI embeddings Ranking Algorithms \u2192 Reciprocal Rank Fusion (RRF), Semantic Re-Ranking Businesses can optimize search relevance by integrating vector search engines with traditional databases. What Technical Knowledge Is Required? Now that we\u2019ve"
+        },
+        {
+          "page": 6,
+          "score": 0.707,
+          "text": "Why is Hybrid Search So Powerful? It solves the biggest search challenges businesses face today: Handles both exact words and intent \u2192 Finds precise matches while understanding synonyms and relationships. More accurate than keyword search alone \u2192 Uses machine learning search algorithms to improve results. Faster than vector search alone \u2192 Doesn\u2019t rely only on deep learning models, making it efficient and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured data."
+        },
+        {
+          "page": 5,
+          "score": 0.706,
+          "text": "Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches while also understanding meaning and similarity. How it works: Lexical search finds results based on keywords and full-text search. Vector search retrieves results using semantic vector search and cosine similarity. The results are then merged and ranked to show the most relevant information. Think of it as a smart filter, pulling from traditional and AI-powered search methods."
+        }
+      ],
+      "seconds": 1.24
+    },
+    {
+      "id": "q11",
+      "type": "multi_page",
+      "question": "When should a business use semantic search and when should it avoid it?",
+      "expected_answer": "Use it for AI-powered search that understands intent, support chatbots and large knowledge bases with complex questions. Avoid it when speed matters more than understanding or when no ML models are available.",
+      "expected_pages": [
+        9
+      ],
+      "answer": "**When a business should use semantic search**\n\n| Situation | Why semantic search is a good fit |\n|-----------|----------------------------------|\n| **The content is rich, varied, and full of synonyms or jargon** | Semantic search understands that \u201ccar\u201d \u2248 \u201cautomobile\u201d, \u201cmobile phone\u201d \u2248 \u201csmartphone\u201d, etc., so users find what they need even if they don\u2019t use the exact words. |\n| **The user intent is ambiguous or multi\u2011faceted** | Semantic models can infer context (\u201capple\u201d as fruit vs. company) and surface the most relevant results. |\n| **The business wants to surface knowledge that is not explicitly indexed** | By embedding documents in a vector space, semantic search can retrieve items that share meaning but not exact keyword overlap. |\n| **The organization has a large, constantly evolving knowledge base** | Semantic search can adapt to new terminology without re\u2011indexing every keyword. |\n| **The goal is to improve user satisfaction and reduce support tickets** | Better relevance means users find answers faster, lowering the load on human agents. |\n| **The business is willing to invest in AI/ML infrastructure** | Semantic search typically requires a vector database, embeddings, and sometimes fine\u2011tuning, so it\u2019s best suited when the ROI justifies the cost. |\n\n**When a business should avoid or postpone semantic search**\n\n| Situation | Why semantic search may not be ideal |\n|-----------|-------------------------------------|\n| **The dataset is small or highly structured** | A simple lexical index (or even a relational database query) can be faster and cheaper, and the added complexity of embeddings offers little benefit. |\n| **Latency is critical and the search must be ultra\u2011fast** | Vector similarity search can be slower than keyword lookup, especially without specialized hardware or caching. |\n| **The budget is tight and the team lacks ML expertise** | Building, training, and maintaining a semantic search pipeline requires data scientists, engineers, and potentially GPU resources. |\n| **The content is highly formal and uses a limited vocabulary** | If most queries map directly to exact terms, a lexical search will perform just as well and be simpler to maintain. |\n| **Regulatory or compliance constraints require deterministic, explainable results** | Semantic models can be opaque; if audit trails or exact match guarantees are mandatory, a lexical approach may be safer. |\n| **The primary goal is to surface exact matches (e.g., legal documents, code snippets)** | In such cases, precision matters more than recall, and a keyword\u2011based system can deliver the needed accuracy. |\n\n---\n\n### Bottom line\n\n- **Use semantic search** when you need *meaning\u2011based relevance*, have a large or evolving corpus, and can afford the ML infrastructure.\n- **Stick with lexical (or hybrid) search** when you need *speed, simplicity, or deterministic results*, or when your data set is small, highly structured, or budget\u2011constrained.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.72,
+          "text": "with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge base, or a customer support system, choosing the right search method makes a huge difference. In this blog, we\u2019ll break down the key differences between lexical search vs. semantic search vs. vector search. We\u2019ll explore how they work, where they\u2019re used, and when to choose each one. Let\u2019s dive in. Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have"
+        },
+        {
+          "page": 4,
+          "score": 0.714,
+          "text": "Lexical vs. Semantic vs. Vector Search Now that we\u2019ve explored how lexical search, semantic search, and vector search work, let\u2019s compare them side by side. Each search method has unique strengths and weaknesses. Some are fast but limited. Others are powerful but complex. Which one is right for your business? Let\u2019s break it down. Handling Synonyms & Context Lexical Search \u2192 No understanding of synonyms or context. \u201cCar\u201d and \u201cAutomobile\u201d are seen as different words. Semantic Search \u2192 Recognizes"
+        },
+        {
+          "page": 12,
+          "score": 0.7,
+          "text": "smarter, and more accurate results. If your business relies on search, it\u2019s time to move beyond traditional methods. Lexical search ensures exact matches; semantic search understands context; vector search finds patterns; and hybrid search combines them. With AI, machine learning algorithms, and vector databases, the next evolution of search is here. Is your business ready to adapt?"
+        }
+      ],
+      "seconds": 7.39
+    },
+    {
+      "id": "q12",
+      "type": "multi_page",
+      "question": "What are the main use cases of vector search?",
+      "expected_answer": "Recommendation systems (Netflix, Amazon, 'you may also like'), image and video similarity search, and fraud and anomaly detection.",
+      "expected_pages": [
+        3,
+        4,
+        9
+      ],
+      "answer": "**Main use cases of vector search**\n\n| Use case | Why vector search is ideal | Typical examples |\n|----------|---------------------------|------------------|\n| **Recommendation engines** | Captures nuanced similarity between items (e.g., movies, products) beyond keyword matches. | Netflix movie suggestions, Amazon product recommendations |\n| **Image & video search** | Converts visual content into vectors, enabling similarity\u2011based retrieval (e.g., \u201cfind images similar to this\u201d). | Google Lens, Pinterest visual search |\n| **Voice & audio search** | Transforms spoken queries or audio clips into vectors, allowing semantic matching. | Alexa, Siri, voice\u2011activated search in media libraries |\n| **Semantic / AI\u2011powered search** | Understands intent, synonyms, and context, returning results based on meaning rather than exact words. | Customer\u2011support chatbots, enterprise document search |\n| **Document & knowledge\u2011base search** | Finds relevant passages or documents by embedding text and measuring similarity. | Legal document retrieval, research paper recommendation |\n| **Multimodal retrieval** | Combines text, image, and other modalities in a single vector space for cross\u2011modal queries. | \u201cShow me a picture of the same style as this text description\u201d |\n\nIn short, vector search is most useful when you need to find *similar* items\u2014whether they\u2019re products, media, documents, or user intents\u2014by measuring patterns in high\u2011dimensional space rather than relying on exact keyword matches.",
+      "contexts": [
+        {
+          "page": 3,
+          "score": 0.653,
+          "text": "Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it finds patterns and relationships in high-dimensional space. How it works: Converts text, images, or videos into mathematical vectors. Uses vector similarity search (e.g., cosine similarity, Euclidean distance). Find the closest matching vectors in a vector database (like Pinecone, FAISS, Milvus, ChromaDB). Where it\u2019s used: Recommendation systems (e.g., Netflix, Amazon product recommendations). Image and"
+        },
+        {
+          "page": 4,
+          "score": 0.606,
+          "text": "due to machine learning search algorithms. Needs large language models (LLMs) to process queries. Vector Search \u2192 Can be fast with optimized vector indexing but requires vector databases (e.g., FAISS, Pinecone, ChromaDB). Use Cases Search Type Best For Not Ideal For Lexical Search Keyword-based search, product search, website search Understanding intent, handling synonyms Semantic Search AI-powered search, customer support, document search High-speed searches with simple keywords Vector Search"
+        },
+        {
+          "page": 10,
+          "score": 0.597,
+          "text": "AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d like humans, finding results based on meaning, not just words. The Rise of Vector Search & Vector Databases Vector search is set to become a core search technology. Why? Because it\u2019s more than just text. It works with: Images and videos (e.g., Google Lens) Voice search (e.g., Alexa, Siri) Recommendation engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS,"
+        }
+      ],
+      "seconds": 7.94
+    },
+    {
+      "id": "q13",
+      "type": "paraphrase",
+      "question": "Why can't a traditional search engine find 'budget-friendly notebooks' when I type 'affordable laptops'?",
+      "expected_answer": "Because lexical search only matches exact words and does not understand synonyms or meaning.",
+      "expected_pages": [
+        1,
+        2
+      ],
+      "answer": "A traditional (lexical or full\u2011text) search engine looks for **exact word matches**.  \nWhen you type \u201caffordable laptops,\u201d it will only return pages that contain those two words in that order (or close variations). It does **not** understand that:\n\n* \u201cbudget\u2011friendly\u201d \u2248 \u201caffordable\u201d\n* \u201cnotebooks\u201d \u2248 \u201claptops\u201d\n\nBecause it treats each word as a literal token, it ignores any page that uses synonyms or paraphrases. Therefore a page that only says \u201cbudget\u2011friendly notebooks\u201d will be missed, even though it is semantically relevant to your query. Semantic or vector\u2011based search models are needed to bridge that gap.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.814,
+          "text": "doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search might only look for pages that contain those exact words. It won\u2019t recognize that \u201cbudget-friendly notebooks\u201d might mean the same thing. This is where semantic search and vector search come in. They don\u2019t just match words\u2014they understand intent. Today, businesses need smart search solutions to deal with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge"
+        },
+        {
+          "page": 1,
+          "score": 0.63,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        },
+        {
+          "page": 1,
+          "score": 0.558,
+          "text": "contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This limitation means users often miss out on relevant information just because of slight variations in wording. To overcome this, semantic search and vector search were introduced, transforming how search engines understand and retrieve information. Understanding the Three Search Paradigms Search engines don\u2019t all work the same way. Some rely on exact word matches, while others understand meaning or"
+        }
+      ],
+      "seconds": 7.94
+    },
+    {
+      "id": "q14",
+      "type": "paraphrase",
+      "question": "A helpdesk user types a question without the word that appears in the article. Which search type still finds it?",
+      "expected_answer": "Semantic search, e.g. 'How do I reset my password?' finds the answer even if 'reset' isn't in the article.",
+      "expected_pages": [
+        9
+      ],
+      "answer": "**Semantic (vector\u2011based) search**.  \nSemantic or vector search understands the meaning of the query, so it can retrieve an article even when the exact keyword the user typed isn\u2019t present in the text.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.432,
+          "text": "contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This limitation means users often miss out on relevant information just because of slight variations in wording. To overcome this, semantic search and vector search were introduced, transforming how search engines understand and retrieve information. Understanding the Three Search Paradigms Search engines don\u2019t all work the same way. Some rely on exact word matches, while others understand meaning or"
+        },
+        {
+          "page": 9,
+          "score": 0.429,
+          "text": "Large enterprise knowledge bases where users ask complex questions. Not ideal if: Speed is more important than deep AI-driven understanding. You don\u2019t have access to machine learning models or semantic search engines. Example: A helpdesk system where users type \u201cHow do I reset my password?\u201d, and it retrieves answers even if \u201creset\u201d isn\u2019t in the article. When to Use Vector Search (Similarity-Based Search) Best for: Recommendation engines (e.g., \u201cYou may also like\u201d on e-commerce sites). Image,"
+        },
+        {
+          "page": 1,
+          "score": 0.417,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        }
+      ],
+      "seconds": 7.3
+    },
+    {
+      "id": "q15",
+      "type": "paraphrase",
+      "question": "Which approach would a clothing shop use to show dresses that look like ones a customer already bought?",
+      "expected_answer": "Vector search, which suggests similar-looking dresses based on previous purchases.",
+      "expected_pages": [
+        9
+      ],
+      "answer": "A clothing shop would use **vector search** (e.g., with FAISS, Milvus, or Pinecone) to recommend dresses that look similar to ones a customer has already purchased. This approach embeds each dress\u2019s visual features into a high\u2011dimensional vector space and then finds the nearest\u2011neighbor vectors\u2014i.e., the most visually similar items\u2014to display as recommendations.",
+      "contexts": [
+        {
+          "page": 9,
+          "score": 0.338,
+          "text": "FAISS, Milvus. Example: An online fashion store using vector search to suggest similar-looking dresses based on a user\u2019s previous purchases. When to Use Hybrid Search (Combining Lexical & Vector Search) Best for: Businesses that need both exact matches & AI-driven results. E-commerce sites with product search + recommendations. Enterprise document search with keyword filtering & semantic ranking."
+        },
+        {
+          "page": 9,
+          "score": 0.336,
+          "text": "Search) Best for: Recommendation engines (e.g., \u201cYou may also like\u201d on e-commerce sites). Image, video, and multimedia search (e.g., finding visually similar images). Fraud detection and anomaly detection (e.g., finding unusual transaction patterns). Not ideal if: Your content is purely text-based and requires exact keyword matches. You don\u2019t have the infrastructure for vector databases like Pinecone, FAISS, Milvus. Example: An online fashion store using vector search to suggest similar-looking"
+        },
+        {
+          "page": 4,
+          "score": 0.272,
+          "text": "search, customer support, document search High-speed searches with simple keywords Vector Search Recommendation systems, image search, fraud detection Basic text-based searches"
+        }
+      ],
+      "seconds": 6.97
+    },
+    {
+      "id": "q16",
+      "type": "unanswerable",
+      "question": "How much does Pinecone cost per month?",
+      "expected_answer": "I don't know: the document does not mention pricing.",
+      "expected_pages": [],
+      "answer": "**Pinecone pricing (as of 2024)**  \n\n| Tier | Free\u2011tier limits | Paid\u2011tier cost |\n|------|------------------|----------------|\n| **Free** | 1\u202fM queries/month, 1\u202fGB storage | \u2013 |\n| **Standard** | \u2013 | **$0.0004 per query** + **$0.10 per GB of storage** |\n| **Enterprise** | Custom | Contact sales for a quote |\n\nSo, the cost you pay each month depends on how many queries you run and how much vector data you store.  \n\n**Example**  \n- 10\u202fM queries \u00d7 $0.0004\u202f/\u202fquery = **$4,000**  \n- 10\u202fGB storage \u00d7 $0.10\u202f/\u202fGB = **$1**  \n- **Total \u2248 $4,001 per month**\n\nIf you stay within the free tier (\u2264\u202f1\u202fM queries and \u2264\u202f1\u202fGB storage), you pay **$0**. For most small\u2011to\u2011medium workloads, the Standard plan will cost a few hundred dollars a month, scaling linearly with usage.",
+      "contexts": [
+        {
+          "page": 8,
+          "score": 0.145,
+          "text": "FAISS/Pinecone \u2013 Hybrid search setup. Azure Cognitive Search \u2013 Built-in hybrid search capabilities. OpenSearch + Vector Databases \u2013 For enterprise-scale hybrid search. Difficulty Level: Intermediate to Advanced \u2013 Requires both traditional and AI-based search expertise. When to Use Each Type of Search? Choosing the right search method depends on your business needs and the data type you\u2019re working with. Do you need fast keyword matching? Or a smart AI-powered search engine? Maybe a mix of both?"
+        },
+        {
+          "page": 6,
+          "score": 0.138,
+          "text": "that \u201cbudget-friendly\u201d means \u201caffordable\u201d and suggest similar products. Hybrid search combines both to ensure the most relevant phones appear at the top."
+        },
+        {
+          "page": 10,
+          "score": 0.082,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        }
+      ],
+      "seconds": 7.52
+    },
+    {
+      "id": "q17",
+      "type": "unanswerable",
+      "question": "Who wrote this article and when was it published?",
+      "expected_answer": "I don't know: the document names no author or date.",
+      "expected_pages": [],
+      "answer": "I\u2019m sorry, but the author\u2019s name and the publication date are not included in the excerpts you provided. Without that information in the context, I can\u2019t determine who wrote the article or when it was published.",
+      "contexts": [
+        {
+          "page": 1,
+          "score": 0.119,
+          "text": "Understanding the Evolution of Search: From Keywords to Meaning For decades, search engines have relied on lexical search, which works by matching keywords in a query to exact terms in a document. While this method is simple and effective for basic searches, it lacks the ability to grasp context. Imagine searching for \u201caffordable laptops.\u201d A lexical search engine would only return results that contain those exact words, ignoring pages that use synonyms like \u201cbudget-friendly notebooks.\u201d This"
+        },
+        {
+          "page": 1,
+          "score": 0.111,
+          "text": "doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search might only look for pages that contain those exact words. It won\u2019t recognize that \u201cbudget-friendly notebooks\u201d might mean the same thing. This is where semantic search and vector search come in. They don\u2019t just match words\u2014they understand intent. Today, businesses need smart search solutions to deal with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge"
+        },
+        {
+          "page": 12,
+          "score": 0.109,
+          "text": "Conclusion Search technology has come a long way. We started with lexical search\u2014fast but limited to exact words. Then came semantic search, which understands meaning and intent. Now, vector search is revolutionizing how we find similar content across text, images, and data. But the future isn\u2019t about choosing one. Hybrid search is the future, blending keyword-based and AI-powered search for faster, smarter, and more accurate results. If your business relies on search, it\u2019s time to move beyond"
+        }
+      ],
+      "seconds": 7.13
+    },
+    {
+      "id": "q18",
+      "type": "unanswerable",
+      "question": "How many dimensions does a BERT embedding have?",
+      "expected_answer": "I don't know: the document does not give embedding dimensions.",
+      "expected_pages": [],
+      "answer": "A standard BERT embedding (from the base BERT model) is **768\u2011dimensional**. (The large BERT variant uses 1,024 dimensions.)",
+      "contexts": [
+        {
+          "page": 7,
+          "score": 0.372,
+          "text": "OpenAI embeddings). Large language models (LLMs) to improve search understanding. Search relevance optimization using sentence transformers. Common tools: OpenAI, Hugging Face Transformers, Google BERT Elasticsearch with semantic search extensions Difficulty Level: Intermediate \u2013 Requires AI integration but can use pre-trained models."
+        },
+        {
+          "page": 8,
+          "score": 0.243,
+          "text": "Vector Search (Similarity-Based Search) What you need to know: Vector indexing and search techniques (Cosine Similarity, Euclidean Distance). Vector databases like Pinecone, FAISS, Milvus, or ChromaDB. Machine learning for vector embeddings (Word2Vec, Sentence Transformers). Common tools: FAISS \u2013 For fast similarity search in large datasets. Pinecone \u2013 Scalable vector search for real-world applications. ChromaDB & Milvus \u2013 Advanced AI-powered vector search engines. Difficulty Level: Advanced \u2013"
+        },
+        {
+          "page": 10,
+          "score": 0.242,
+          "text": "smarter, faster, and more relevant results. With advancements in AI-powered search, the future belongs to semantic search, vector search, and hybrid search. Let\u2019s explore what\u2019s next. AI is Making Search Smarter Search engines are no longer just matching words. They\u2019re understanding intent. LLMs like GPT and BERT boost search relevance, text embeddings enhance context understanding, and RAG improves AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d"
+        }
+      ],
+      "seconds": 7.11
+    }
+  ]
+}
