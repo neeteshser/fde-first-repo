@@ -1,0 +1,1 @@
+Sparse vs dense retrieval. Sparse retrieval such as BM25 scores exact term overlap, while dense retrieval compares embeddings. Many teams combine both.

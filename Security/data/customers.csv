@@ -1,0 +1,5 @@
+customer_id,name,email,phone,ssn,card_number,city,note
+C001,Priya Raman,priya.raman@example.com,+1 415-555-0132,123-45-6789,4111 1111 1111 1111,San Jose,Prefers email contact
+C002,Daniel Okafor,d.okafor@example.org,(212) 555-0187,987-65-4320,5555-5555-5555-4444,New York,Asked about refund
+C003,Mei Lin,mei.lin@example.net,+91 98765 43210,,3782 822463 10005,Bengaluru,VIP customer
+C004,Carlos Mendes,carlos.m@example.com,415.555.0199,111-22-3333,,Austin,Card on file expired

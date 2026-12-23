@@ -1,0 +1,1 @@
+ACME engineering wiki. Our search service uses hybrid search with Reciprocal Rank Fusion and a vector index on HNSW.

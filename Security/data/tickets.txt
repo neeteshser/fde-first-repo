@@ -1,0 +1,4 @@
+Ticket 1: Hi, my name is Priya Raman. My card 4111 1111 1111 1111 was charged twice. Call me on +1 415-555-0132 or email priya.raman@example.com.
+Ticket 2: Daniel Okafor here (d.okafor@example.org). I need my SSN 987-65-4320 removed from my profile. My login came from 203.0.113.42.
+Ticket 3: Mei Lin wants a refund for order 88812. Her phone is +91 98765 43210.
+Ticket 4: The search page is slow when I type long queries. No personal details here.
