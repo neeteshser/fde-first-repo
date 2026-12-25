@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "pattern": "^[a-z0-9_-]{3,40}$",
+      "title": "Name",
+      "type": "string"
+    },
+    "search_type": {
+      "enum": [
+        "lexical",
+        "semantic",
+        "vector",
+        "hybrid"
+      ],
+      "title": "Search Type",
+      "type": "string"
+    },
+    "top_k": {
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    },
+    "score_threshold": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score Threshold",
+      "type": "number"
+    },
+    "tools": {
+      "items": {
+        "enum": [
+          "get_checklist",
+          "lookup_term",
+          "search_documents"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Tools",
+      "type": "array"
+    },
+    "checklists": {
+      "default": [],
+      "items": {
+        "enum": [
+          "rag",
+          "agent",
+          "mcp_server",
+          "human_approval"
+        ],
+        "type": "string"
+      },
+      "title": "Checklists",
+      "type": "array"
+    },
+    "access": {
+      "const": "read_only",
+      "title": "Access",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "search_type",
+    "top_k",
+    "score_threshold",
+    "tools",
+    "access"
+  ],
+  "title": "SearchConfig",
+  "type": "object"
+}
