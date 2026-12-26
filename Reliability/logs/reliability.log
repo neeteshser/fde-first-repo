@@ -1,0 +1,450 @@
+{"ts": 1798298367.004, "request_id": "req-2c6ecddf", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798298367.08, "request_id": "req-2c6ecddf", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298368.109, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298368.11, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298368.111, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298368.112, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798298369.117, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798298369.12, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298369.12, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298369.12, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 2, "wait": 2}
+{"ts": 1798298371.122, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 3}
+{"ts": 1798298371.14, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298371.142, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298371.142, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 3, "wait": 4}
+{"ts": 1798298375.176, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 4}
+{"ts": 1798298375.214, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298375.215, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298375.217, "request_id": "req-2c6ecddf", "agent": "retriever", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798298375.379, "request_id": "req-2c6ecddf", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298375.414, "request_id": "req-2c6ecddf", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298375.418, "request_id": "req-2c6ecddf", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298375.441, "request_id": "req-2c6ecddf", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298376.925, "request_id": "req-2c6ecddf", "agent": "finalize", "event": "finished", "status": "complete", "errors": 1}
+{"ts": 1798298586.308, "request_id": "req-071d8a5a", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798298586.327, "request_id": "req-071d8a5a", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298587.278, "request_id": "req-071d8a5a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298587.64, "request_id": "req-071d8a5a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298587.655, "request_id": "req-071d8a5a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298587.712, "request_id": "req-071d8a5a", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298588.562, "request_id": "req-071d8a5a", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298588.563, "request_id": "req-7699cecd", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798298588.564, "request_id": "req-7699cecd", "agent": "analyst", "event": "cache_hit", "op": "llm"}
+{"ts": 1798298588.565, "request_id": "req-7699cecd", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798298588.565, "request_id": "req-7699cecd", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798298588.565, "request_id": "req-7699cecd", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798298588.566, "request_id": "req-7699cecd", "agent": "designer", "event": "cache_hit", "op": "llm"}
+{"ts": 1798298588.567, "request_id": "req-7699cecd", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298588.567, "request_id": "req-b8ce08d7", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298588.568, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298588.569, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798298588.569, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798298588.569, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798298589.574, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798298589.575, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798298589.575, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798298589.575, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798298591.575, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798298592.173, "request_id": "req-b8ce08d7", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 3}
+{"ts": 1798298592.175, "request_id": "req-b8ce08d7", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298592.629, "request_id": "req-b8ce08d7", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298592.651, "request_id": "req-b8ce08d7", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298592.665, "request_id": "req-b8ce08d7", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298593.849, "request_id": "req-b8ce08d7", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298593.85, "request_id": "req-4f13d672", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298593.853, "request_id": "req-4f13d672", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298593.853, "request_id": "req-4f13d672", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "invalid"}
+{"ts": 1798298593.853, "request_id": "req-4f13d672", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "ValueError: simulated invalid JSON"}
+{"ts": 1798298593.853, "request_id": "req-4f13d672", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798298594.856, "request_id": "req-4f13d672", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798298595.317, "request_id": "req-4f13d672", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798298595.319, "request_id": "req-4f13d672", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298595.937, "request_id": "req-4f13d672", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298595.969, "request_id": "req-4f13d672", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298596.013, "request_id": "req-4f13d672", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298597.289, "request_id": "req-4f13d672", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298597.29, "request_id": "req-88bade87", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298597.292, "request_id": "req-88bade87", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298597.292, "request_id": "req-88bade87", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "hang"}
+{"ts": 1798298602.299, "request_id": "req-88bade87", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 5s"}
+{"ts": 1798298602.3, "request_id": "req-88bade87", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798298603.311, "request_id": "req-88bade87", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798298603.934, "request_id": "req-88bade87", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798298603.936, "request_id": "req-88bade87", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298604.593, "request_id": "req-88bade87", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298604.612, "request_id": "req-88bade87", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298604.649, "request_id": "req-88bade87", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298606.056, "request_id": "req-88bade87", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298606.057, "request_id": "req-77793528", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298606.058, "request_id": "req-77793528", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298606.434, "request_id": "req-77793528", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298606.434, "request_id": "req-77793528", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "hang"}
+{"ts": 1798298607.439, "request_id": "req-77793528", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 1s"}
+{"ts": 1798298607.439, "request_id": "req-77793528", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798298608.442, "request_id": "req-77793528", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798298608.875, "request_id": "req-77793528", "agent": "retriever", "event": "recovered", "op": "vector_search", "attempt": 2}
+{"ts": 1798298608.875, "request_id": "req-77793528", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298608.894, "request_id": "req-77793528", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298608.912, "request_id": "req-77793528", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298610.205, "request_id": "req-77793528", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798298610.206, "request_id": "req-e24604e0", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298610.208, "request_id": "req-e24604e0", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298610.243, "request_id": "req-e24604e0", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798298610.243, "request_id": "req-e24604e0", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798298616.246, "request_id": "req-e24604e0", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798298616.868, "request_id": "req-e24604e0", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798298616.872, "request_id": "req-e24604e0", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798298616.872, "request_id": "req-e24604e0", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298616.873, "request_id": "req-e24604e0", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298616.873, "request_id": "req-e24604e0", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798298617.876, "request_id": "req-e24604e0", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798298617.881, "request_id": "req-e24604e0", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298617.881, "request_id": "req-e24604e0", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298617.882, "request_id": "req-e24604e0", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 2, "wait": 2}
+{"ts": 1798298619.884, "request_id": "req-e24604e0", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 3}
+{"ts": 1798298619.884, "request_id": "req-e24604e0", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298619.884, "request_id": "req-e24604e0", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298619.884, "request_id": "req-e24604e0", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 3, "wait": 4}
+{"ts": 1798298623.886, "request_id": "req-e24604e0", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 4}
+{"ts": 1798298623.888, "request_id": "req-e24604e0", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798298623.888, "request_id": "req-e24604e0", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298623.888, "request_id": "req-e24604e0", "agent": "retriever", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798298623.906, "request_id": "req-e24604e0", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298623.923, "request_id": "req-e24604e0", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298623.923, "request_id": "req-e24604e0", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298623.925, "request_id": "req-e24604e0", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298625.01, "request_id": "req-e24604e0", "agent": "finalize", "event": "finished", "status": "complete", "errors": 1}
+{"ts": 1798298625.018, "request_id": "req-09019da1", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798298625.318, "request_id": "req-09019da1", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298625.586, "request_id": "req-09019da1", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798298625.587, "request_id": "req-09019da1", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798298631.589, "request_id": "req-09019da1", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798298631.592, "request_id": "req-09019da1", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798298631.594, "request_id": "req-09019da1", "agent": "analyst", "event": "error", "op": "llm", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298631.594, "request_id": "req-09019da1", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798298633.596, "request_id": "req-09019da1", "agent": "analyst", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798298633.598, "request_id": "req-09019da1", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798298633.599, "request_id": "req-09019da1", "agent": "analyst", "event": "error", "op": "llm", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298633.599, "request_id": "req-09019da1", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 3, "wait": 4}
+{"ts": 1798298637.604, "request_id": "req-09019da1", "agent": "analyst", "event": "call", "op": "llm", "attempt": 4}
+{"ts": 1798298637.606, "request_id": "req-09019da1", "agent": "analyst", "event": "throttled", "wait": 8.72}
+{"ts": 1798298646.336, "request_id": "req-09019da1", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798298646.342, "request_id": "req-09019da1", "agent": "analyst", "event": "error", "op": "llm", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798298646.343, "request_id": "req-09019da1", "agent": "analyst", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798298646.361, "request_id": "req-09019da1", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298646.365, "request_id": "req-09019da1", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798298646.367, "request_id": "req-971a3b39", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798298646.369, "request_id": "req-971a3b39", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298646.369, "request_id": "req-971a3b39", "agent": "analyst", "event": "throttled", "wait": 1.34}
+{"ts": 1798298647.716, "request_id": "req-971a3b39", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "quota"}
+{"ts": 1798298647.717, "request_id": "req-971a3b39", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated daily quota"}
+{"ts": 1798298647.717, "request_id": "req-971a3b39", "agent": "analyst", "event": "give_up", "op": "llm", "reason": "retry-after 3600s too long"}
+{"ts": 1798298647.717, "request_id": "req-971a3b39", "agent": "analyst", "event": "agent_failed", "kind": "rate_limit", "message": "RateLimited: simulated daily quota"}
+{"ts": 1798298647.726, "request_id": "req-971a3b39", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298647.727, "request_id": "req-971a3b39", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798298647.728, "request_id": "req-ce8db29a", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798298647.733, "request_id": "req-ce8db29a", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798298647.734, "request_id": "req-ce8db29a", "agent": "analyst", "event": "throttled", "wait": 0.83}
+{"ts": 1798298648.572, "request_id": "req-ce8db29a", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "auth"}
+{"ts": 1798298648.573, "request_id": "req-ce8db29a", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "bad_request", "retryable": false, "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798298648.573, "request_id": "req-ce8db29a", "agent": "analyst", "event": "agent_failed", "kind": "bad_request", "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798298648.574, "request_id": "req-ce8db29a", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798298648.575, "request_id": "req-ce8db29a", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798300508.085, "request_id": "req-09823bbb", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798300508.094, "request_id": "req-09823bbb", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300509.055, "request_id": "req-09823bbb", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300509.258, "request_id": "req-09823bbb", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300509.27, "request_id": "req-09823bbb", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300509.307, "request_id": "req-09823bbb", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300510.348, "request_id": "req-09823bbb", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300510.349, "request_id": "req-d7596327", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798300510.35, "request_id": "req-d7596327", "agent": "analyst", "event": "cache_hit", "op": "llm"}
+{"ts": 1798300510.351, "request_id": "req-d7596327", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798300510.351, "request_id": "req-d7596327", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798300510.351, "request_id": "req-d7596327", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798300510.352, "request_id": "req-d7596327", "agent": "designer", "event": "cache_hit", "op": "llm"}
+{"ts": 1798300510.353, "request_id": "req-d7596327", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300510.353, "request_id": "req-1b84f20d", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300510.354, "request_id": "req-1b84f20d", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300510.354, "request_id": "req-1b84f20d", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798300510.354, "request_id": "req-1b84f20d", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798300510.354, "request_id": "req-1b84f20d", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300511.359, "request_id": "req-1b84f20d", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300511.359, "request_id": "req-1b84f20d", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798300511.359, "request_id": "req-1b84f20d", "agent": "analyst", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798300511.359, "request_id": "req-1b84f20d", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798300513.364, "request_id": "req-1b84f20d", "agent": "analyst", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798300513.966, "request_id": "req-1b84f20d", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 3}
+{"ts": 1798300513.969, "request_id": "req-1b84f20d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300514.182, "request_id": "req-1b84f20d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300514.193, "request_id": "req-1b84f20d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300514.205, "request_id": "req-1b84f20d", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300515.553, "request_id": "req-1b84f20d", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300515.554, "request_id": "req-37ff2a6a", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300515.56, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300515.561, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "invalid"}
+{"ts": 1798300515.561, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "ValueError: simulated invalid JSON"}
+{"ts": 1798300515.561, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300516.562, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300517.136, "request_id": "req-37ff2a6a", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300517.139, "request_id": "req-37ff2a6a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300517.738, "request_id": "req-37ff2a6a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300517.767, "request_id": "req-37ff2a6a", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300517.781, "request_id": "req-37ff2a6a", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300518.544, "request_id": "req-37ff2a6a", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "OutputParserException: Failed to parse Design from completion {\"description\": \"Hybrid search merges lexical and vector search results and ranks them using fusion algorithms.\", \"properties\": {\"covered\""}
+{"ts": 1798300518.545, "request_id": "req-37ff2a6a", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300519.551, "request_id": "req-37ff2a6a", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300520.947, "request_id": "req-37ff2a6a", "agent": "designer", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300520.95, "request_id": "req-37ff2a6a", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300520.951, "request_id": "req-0a5decda", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300520.954, "request_id": "req-0a5decda", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300520.954, "request_id": "req-0a5decda", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "hang"}
+{"ts": 1798300525.959, "request_id": "req-0a5decda", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 5s"}
+{"ts": 1798300525.96, "request_id": "req-0a5decda", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300526.967, "request_id": "req-0a5decda", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300527.771, "request_id": "req-0a5decda", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300527.774, "request_id": "req-0a5decda", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300528.053, "request_id": "req-0a5decda", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300528.068, "request_id": "req-0a5decda", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300528.082, "request_id": "req-0a5decda", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300529.316, "request_id": "req-0a5decda", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300529.316, "request_id": "req-7ee9945d", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300529.318, "request_id": "req-7ee9945d", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300530.205, "request_id": "req-7ee9945d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300530.206, "request_id": "req-7ee9945d", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "hang"}
+{"ts": 1798300531.21, "request_id": "req-7ee9945d", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 1s"}
+{"ts": 1798300531.211, "request_id": "req-7ee9945d", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798300532.217, "request_id": "req-7ee9945d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798300532.499, "request_id": "req-7ee9945d", "agent": "retriever", "event": "recovered", "op": "vector_search", "attempt": 2}
+{"ts": 1798300532.5, "request_id": "req-7ee9945d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300532.511, "request_id": "req-7ee9945d", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300532.523, "request_id": "req-7ee9945d", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300532.551, "request_id": "req-7ee9945d", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798300532.551, "request_id": "req-7ee9945d", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798300538.557, "request_id": "req-7ee9945d", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300539.88, "request_id": "req-7ee9945d", "agent": "designer", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300539.882, "request_id": "req-7ee9945d", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798300539.883, "request_id": "req-13487651", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300539.886, "request_id": "req-13487651", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300539.909, "request_id": "req-13487651", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798300539.909, "request_id": "req-13487651", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798300545.914, "request_id": "req-13487651", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300546.669, "request_id": "req-13487651", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300546.673, "request_id": "req-13487651", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300546.673, "request_id": "req-13487651", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798300546.673, "request_id": "req-13487651", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300546.673, "request_id": "req-13487651", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798300547.676, "request_id": "req-13487651", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798300547.677, "request_id": "req-13487651", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798300547.677, "request_id": "req-13487651", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300547.677, "request_id": "req-13487651", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 2, "wait": 2}
+{"ts": 1798300549.678, "request_id": "req-13487651", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 3}
+{"ts": 1798300549.679, "request_id": "req-13487651", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798300549.681, "request_id": "req-13487651", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300549.681, "request_id": "req-13487651", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 3, "wait": 4}
+{"ts": 1798300553.686, "request_id": "req-13487651", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 4}
+{"ts": 1798300553.689, "request_id": "req-13487651", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798300553.689, "request_id": "req-13487651", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300553.689, "request_id": "req-13487651", "agent": "retriever", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798300553.692, "request_id": "req-13487651", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798300553.694, "request_id": "req-13487651", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798300553.695, "request_id": "req-13487651", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798300553.697, "request_id": "req-13487651", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300554.503, "request_id": "req-13487651", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "OutputParserException: Failed to parse Design from completion {\"description\": \"Hybrid search combines lexical and vector search results by retrieving keyword-based matches and semantic similarity matc"}
+{"ts": 1798300554.503, "request_id": "req-13487651", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300555.505, "request_id": "req-13487651", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300555.536, "request_id": "req-13487651", "agent": "designer", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798300555.536, "request_id": "req-13487651", "agent": "designer", "event": "retry", "op": "llm", "attempt": 2, "wait": 6.0}
+{"ts": 1798300561.541, "request_id": "req-13487651", "agent": "designer", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798300561.545, "request_id": "req-13487651", "agent": "designer", "event": "throttled", "wait": 6.55}
+{"ts": 1798300568.912, "request_id": "req-13487651", "agent": "designer", "event": "error", "op": "llm", "attempt": 3, "kind": "invalid_response", "retryable": true, "message": "OutputParserException: Failed to parse Design from completion {\"description\": \"Hybrid search combines lexical and vector search results by retrieving keyword-based matches and semantic similarity matc"}
+{"ts": 1798300568.913, "request_id": "req-13487651", "agent": "designer", "event": "retry", "op": "llm", "attempt": 3, "wait": 4}
+{"ts": 1798300572.916, "request_id": "req-13487651", "agent": "designer", "event": "call", "op": "llm", "attempt": 4}
+{"ts": 1798300573.795, "request_id": "req-13487651", "agent": "designer", "event": "error", "op": "llm", "attempt": 4, "kind": "invalid_response", "retryable": true, "message": "OutputParserException: Failed to parse Design from completion {\"description\": \"Hybrid search combines lexical and vector search results by retrieving keyword-based matches and semantic similarity matc"}
+{"ts": 1798300573.796, "request_id": "req-13487651", "agent": "designer", "event": "agent_failed", "kind": "invalid_response", "message": "InvalidResponse: OutputParserException: Failed to parse Design from completion {\"description\": \"Hybrid search combines lexical and vector search results by retrieving keyword-based matches and semanti"}
+{"ts": 1798300573.801, "request_id": "req-13487651", "agent": "finalize", "event": "finished", "status": "partial", "errors": 2}
+{"ts": 1798300573.802, "request_id": "req-12202a40", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798300573.804, "request_id": "req-12202a40", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300573.83, "request_id": "req-12202a40", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798300573.831, "request_id": "req-12202a40", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798300579.836, "request_id": "req-12202a40", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300580.564, "request_id": "req-12202a40", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798300580.566, "request_id": "req-12202a40", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300581.166, "request_id": "req-12202a40", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300581.18, "request_id": "req-12202a40", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798300581.192, "request_id": "req-12202a40", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300581.192, "request_id": "req-12202a40", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798300581.192, "request_id": "req-12202a40", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300581.192, "request_id": "req-12202a40", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798300582.197, "request_id": "req-12202a40", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798300582.198, "request_id": "req-12202a40", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798300582.199, "request_id": "req-12202a40", "agent": "designer", "event": "error", "op": "llm", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300582.199, "request_id": "req-12202a40", "agent": "designer", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798300584.201, "request_id": "req-12202a40", "agent": "designer", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798300584.202, "request_id": "req-12202a40", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798300584.202, "request_id": "req-12202a40", "agent": "designer", "event": "error", "op": "llm", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300584.202, "request_id": "req-12202a40", "agent": "designer", "event": "retry", "op": "llm", "attempt": 3, "wait": 4}
+{"ts": 1798300588.207, "request_id": "req-12202a40", "agent": "designer", "event": "call", "op": "llm", "attempt": 4}
+{"ts": 1798300588.208, "request_id": "req-12202a40", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798300588.208, "request_id": "req-12202a40", "agent": "designer", "event": "error", "op": "llm", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798300588.209, "request_id": "req-12202a40", "agent": "designer", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798300588.213, "request_id": "req-12202a40", "agent": "finalize", "event": "finished", "status": "partial", "errors": 1}
+{"ts": 1798300588.214, "request_id": "req-6af2c075", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798300588.219, "request_id": "req-6af2c075", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300588.219, "request_id": "req-6af2c075", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "quota"}
+{"ts": 1798300588.22, "request_id": "req-6af2c075", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated daily quota"}
+{"ts": 1798300588.22, "request_id": "req-6af2c075", "agent": "analyst", "event": "give_up", "op": "llm", "reason": "retry-after 3600s too long"}
+{"ts": 1798300588.22, "request_id": "req-6af2c075", "agent": "analyst", "event": "agent_failed", "kind": "rate_limit", "message": "RateLimited: simulated daily quota"}
+{"ts": 1798300588.221, "request_id": "req-6af2c075", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798300588.223, "request_id": "req-6af2c075", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798300588.224, "request_id": "req-4bfcabec", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798300588.225, "request_id": "req-4bfcabec", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798300588.225, "request_id": "req-4bfcabec", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "auth"}
+{"ts": 1798300588.226, "request_id": "req-4bfcabec", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "bad_request", "retryable": false, "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798300588.226, "request_id": "req-4bfcabec", "agent": "analyst", "event": "agent_failed", "kind": "bad_request", "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798300588.227, "request_id": "req-4bfcabec", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798300588.228, "request_id": "req-4bfcabec", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798301285.765, "request_id": "req-a02b0766", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798301285.771, "request_id": "req-a02b0766", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301286.417, "request_id": "req-a02b0766", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301286.514, "request_id": "req-a02b0766", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301286.526, "request_id": "req-a02b0766", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301286.579, "request_id": "req-a02b0766", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301287.455, "request_id": "req-a02b0766", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301287.456, "request_id": "req-d871ca24", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798301287.457, "request_id": "req-d871ca24", "agent": "analyst", "event": "cache_hit", "op": "llm"}
+{"ts": 1798301287.457, "request_id": "req-d871ca24", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798301287.458, "request_id": "req-d871ca24", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798301287.458, "request_id": "req-d871ca24", "agent": "retriever", "event": "cache_hit", "op": "vector_search"}
+{"ts": 1798301287.458, "request_id": "req-d871ca24", "agent": "designer", "event": "cache_hit", "op": "llm"}
+{"ts": 1798301287.459, "request_id": "req-d871ca24", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301287.459, "request_id": "req-a749e346", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301287.46, "request_id": "req-a749e346", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301287.46, "request_id": "req-a749e346", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798301287.46, "request_id": "req-a749e346", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798301287.46, "request_id": "req-a749e346", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798301288.465, "request_id": "req-a749e346", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301288.466, "request_id": "req-a749e346", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "rate_limit"}
+{"ts": 1798301288.466, "request_id": "req-a749e346", "agent": "analyst", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated 429"}
+{"ts": 1798301288.467, "request_id": "req-a749e346", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798301290.469, "request_id": "req-a749e346", "agent": "analyst", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798301291.044, "request_id": "req-a749e346", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 3}
+{"ts": 1798301291.048, "request_id": "req-a749e346", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301291.227, "request_id": "req-a749e346", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301291.239, "request_id": "req-a749e346", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301291.25, "request_id": "req-a749e346", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301292.625, "request_id": "req-a749e346", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301292.626, "request_id": "req-dcb8f065", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301292.628, "request_id": "req-dcb8f065", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301292.628, "request_id": "req-dcb8f065", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "invalid"}
+{"ts": 1798301292.628, "request_id": "req-dcb8f065", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "ValueError: simulated invalid JSON"}
+{"ts": 1798301292.628, "request_id": "req-dcb8f065", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798301293.632, "request_id": "req-dcb8f065", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301294.243, "request_id": "req-dcb8f065", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798301294.245, "request_id": "req-dcb8f065", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301294.318, "request_id": "req-dcb8f065", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301294.329, "request_id": "req-dcb8f065", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301294.34, "request_id": "req-dcb8f065", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301296.588, "request_id": "req-dcb8f065", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301296.589, "request_id": "req-69d9347e", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301296.591, "request_id": "req-69d9347e", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301296.591, "request_id": "req-69d9347e", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "hang"}
+{"ts": 1798301301.597, "request_id": "req-69d9347e", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 5s"}
+{"ts": 1798301301.598, "request_id": "req-69d9347e", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798301302.61, "request_id": "req-69d9347e", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301303.103, "request_id": "req-69d9347e", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 2}
+{"ts": 1798301303.107, "request_id": "req-69d9347e", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301303.588, "request_id": "req-69d9347e", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301303.603, "request_id": "req-69d9347e", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301303.615, "request_id": "req-69d9347e", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301304.459, "request_id": "req-69d9347e", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301304.46, "request_id": "req-17af5e50", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301304.462, "request_id": "req-17af5e50", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301304.923, "request_id": "req-17af5e50", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301304.923, "request_id": "req-17af5e50", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "hang"}
+{"ts": 1798301305.928, "request_id": "req-17af5e50", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "timeout", "retryable": true, "message": "Timeout: took longer than 1s"}
+{"ts": 1798301305.929, "request_id": "req-17af5e50", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798301306.938, "request_id": "req-17af5e50", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798301307.066, "request_id": "req-17af5e50", "agent": "retriever", "event": "recovered", "op": "vector_search", "attempt": 2}
+{"ts": 1798301307.07, "request_id": "req-17af5e50", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301307.081, "request_id": "req-17af5e50", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301307.093, "request_id": "req-17af5e50", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301308.79, "request_id": "req-17af5e50", "agent": "finalize", "event": "finished", "status": "complete", "errors": 0}
+{"ts": 1798301308.791, "request_id": "req-4c12d7d4", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301308.792, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301308.82, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on requests per min"}
+{"ts": 1798301308.82, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 1, "wait": 6.0}
+{"ts": 1798301314.826, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301314.905, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on tokens per minut"}
+{"ts": 1798301314.906, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798301316.911, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798301316.941, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "error", "op": "llm", "attempt": 3, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on tokens per minut"}
+{"ts": 1798301316.942, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "retry", "op": "llm", "attempt": 3, "wait": 4}
+{"ts": 1798301320.947, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "call", "op": "llm", "attempt": 4}
+{"ts": 1798301321.499, "request_id": "req-4c12d7d4", "agent": "analyst", "event": "recovered", "op": "llm", "attempt": 4}
+{"ts": 1798301321.502, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301321.502, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798301321.502, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301321.502, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798301322.507, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798301322.508, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798301322.508, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301322.509, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 2, "wait": 2}
+{"ts": 1798301324.512, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 3}
+{"ts": 1798301324.513, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798301324.514, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301324.514, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 3, "wait": 4}
+{"ts": 1798301328.514, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 4}
+{"ts": 1798301328.516, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798301328.517, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301328.517, "request_id": "req-4c12d7d4", "agent": "retriever", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798301328.52, "request_id": "req-4c12d7d4", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798301328.524, "request_id": "req-4c12d7d4", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798301328.525, "request_id": "req-4c12d7d4", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798301328.527, "request_id": "req-4c12d7d4", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301331.093, "request_id": "req-4c12d7d4", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "invalid_response", "retryable": true, "message": "BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json"}
+{"ts": 1798301331.093, "request_id": "req-4c12d7d4", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798301332.095, "request_id": "req-4c12d7d4", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301332.126, "request_id": "req-4c12d7d4", "agent": "designer", "event": "error", "op": "llm", "attempt": 2, "kind": "rate_limit", "retryable": true, "message": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m9dmr7fve46a9hnrfqdna883` service tier `on_demand` on tokens per minut"}
+{"ts": 1798301332.127, "request_id": "req-4c12d7d4", "agent": "designer", "event": "retry", "op": "llm", "attempt": 2, "wait": 4.0}
+{"ts": 1798301336.131, "request_id": "req-4c12d7d4", "agent": "designer", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798301336.132, "request_id": "req-4c12d7d4", "agent": "designer", "event": "throttled", "wait": 9.64}
+{"ts": 1798301346.645, "request_id": "req-4c12d7d4", "agent": "designer", "event": "recovered", "op": "llm", "attempt": 3}
+{"ts": 1798301346.651, "request_id": "req-4c12d7d4", "agent": "finalize", "event": "finished", "status": "complete", "errors": 1}
+{"ts": 1798301346.652, "request_id": "req-6001c221", "agent": "-", "event": "started", "request": "How does hybrid search combine results?"}
+{"ts": 1798301346.654, "request_id": "req-6001c221", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301347.217, "request_id": "req-6001c221", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301347.698, "request_id": "req-6001c221", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301347.712, "request_id": "req-6001c221", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798301347.726, "request_id": "req-6001c221", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301347.726, "request_id": "req-6001c221", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798301347.726, "request_id": "req-6001c221", "agent": "designer", "event": "error", "op": "llm", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301347.726, "request_id": "req-6001c221", "agent": "designer", "event": "retry", "op": "llm", "attempt": 1, "wait": 1}
+{"ts": 1798301348.73, "request_id": "req-6001c221", "agent": "designer", "event": "call", "op": "llm", "attempt": 2}
+{"ts": 1798301348.731, "request_id": "req-6001c221", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798301348.731, "request_id": "req-6001c221", "agent": "designer", "event": "error", "op": "llm", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301348.731, "request_id": "req-6001c221", "agent": "designer", "event": "retry", "op": "llm", "attempt": 2, "wait": 2}
+{"ts": 1798301350.736, "request_id": "req-6001c221", "agent": "designer", "event": "call", "op": "llm", "attempt": 3}
+{"ts": 1798301350.738, "request_id": "req-6001c221", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798301350.738, "request_id": "req-6001c221", "agent": "designer", "event": "error", "op": "llm", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301350.739, "request_id": "req-6001c221", "agent": "designer", "event": "retry", "op": "llm", "attempt": 3, "wait": 4}
+{"ts": 1798301354.744, "request_id": "req-6001c221", "agent": "designer", "event": "call", "op": "llm", "attempt": 4}
+{"ts": 1798301354.746, "request_id": "req-6001c221", "agent": "designer", "event": "fault_injected", "op": "llm", "fault": "unavailable"}
+{"ts": 1798301354.746, "request_id": "req-6001c221", "agent": "designer", "event": "error", "op": "llm", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798301354.747, "request_id": "req-6001c221", "agent": "designer", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798301354.753, "request_id": "req-6001c221", "agent": "finalize", "event": "finished", "status": "partial", "errors": 1}
+{"ts": 1798301354.754, "request_id": "req-c35a51d3", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798301354.764, "request_id": "req-c35a51d3", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301354.765, "request_id": "req-c35a51d3", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "quota"}
+{"ts": 1798301354.765, "request_id": "req-c35a51d3", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "rate_limit", "retryable": true, "message": "RateLimited: simulated daily quota"}
+{"ts": 1798301354.765, "request_id": "req-c35a51d3", "agent": "analyst", "event": "give_up", "op": "llm", "reason": "retry-after 3600s too long"}
+{"ts": 1798301354.765, "request_id": "req-c35a51d3", "agent": "analyst", "event": "agent_failed", "kind": "rate_limit", "message": "RateLimited: simulated daily quota"}
+{"ts": 1798301354.766, "request_id": "req-c35a51d3", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798301354.767, "request_id": "req-c35a51d3", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}
+{"ts": 1798301354.767, "request_id": "req-7e5bdbf6", "agent": "-", "event": "started", "request": "What is BM25?"}
+{"ts": 1798301354.769, "request_id": "req-7e5bdbf6", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798301354.769, "request_id": "req-7e5bdbf6", "agent": "analyst", "event": "fault_injected", "op": "llm", "fault": "auth"}
+{"ts": 1798301354.769, "request_id": "req-7e5bdbf6", "agent": "analyst", "event": "error", "op": "llm", "attempt": 1, "kind": "bad_request", "retryable": false, "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798301354.769, "request_id": "req-7e5bdbf6", "agent": "analyst", "event": "agent_failed", "kind": "bad_request", "message": "BadRequest: simulated 401 invalid API key"}
+{"ts": 1798301354.771, "request_id": "req-7e5bdbf6", "agent": "finalize", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798301354.771, "request_id": "req-7e5bdbf6", "agent": "finalize", "event": "finished", "status": "fallback", "errors": 1}

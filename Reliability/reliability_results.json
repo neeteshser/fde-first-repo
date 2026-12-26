@@ -1,0 +1,335 @@
+{
+  "scenarios": [
+    {
+      "id": "S1",
+      "scenario": "normal run",
+      "request_id": "req-a02b0766",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 1.7,
+      "llm_calls_real": 2,
+      "llm_attempts": 2,
+      "retries": 0,
+      "waits": [],
+      "recovered": 0,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nVector search is a search technique that converts text, images, or videos into high\u2011dimensional mathematical vectors and then finds the closest matching vectors in a vector database using similarity metrics such as cosine similarity or Euclidean distance (page 3). Unlike lexical search, it captures patterns and relationships in data, enabling semantic retrieval across modalities like images, videos, and voice (page 10). It powers recommendation systems, image search, and generative AI responses by merging search with AI (page 10).\n\nReferences:\n- page 3 (vector, 0.628): Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it f...\n- page 10 (vector, 0.592): AI responses by merging search with generative AI. This means search engines can now \u201cthin...\n- page 1 (vector, 0.545): with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise kno...\n- page 10 (vector, 0.624): engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FA...\n- page 4 (vector, 0.608): due to machine learning search algorithms. Needs large language models (LLMs) to process q...\n\nRequest ID: req-a02b0766"
+    },
+    {
+      "id": "S2",
+      "scenario": "same request again (cache)",
+      "request_id": "req-d871ca24",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 0.0,
+      "llm_calls_real": 0,
+      "llm_attempts": 0,
+      "retries": 0,
+      "waits": [],
+      "recovered": 0,
+      "timeouts": 0,
+      "cache_hits": 5,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nVector search is a search technique that converts text, images, or videos into high\u2011dimensional mathematical vectors and then finds the closest matching vectors in a vector database using similarity metrics such as cosine similarity or Euclidean distance (page 3). Unlike lexical search, it captures patterns and relationships in data, enabling semantic retrieval across modalities like images, videos, and voice (page 10). It powers recommendation systems, image search, and generative AI responses by merging search with AI (page 10).\n\nReferences:\n- page 3 (vector, 0.628): Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it f...\n- page 10 (vector, 0.592): AI responses by merging search with generative AI. This means search engines can now \u201cthin...\n- page 1 (vector, 0.545): with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise kno...\n- page 10 (vector, 0.624): engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FA...\n- page 4 (vector, 0.608): due to machine learning search algorithms. Needs large language models (LLMs) to process q...\n\nRequest ID: req-d871ca24"
+    },
+    {
+      "id": "S3",
+      "scenario": "LLM rate limit (429) twice, then OK",
+      "request_id": "req-a749e346",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 5.2,
+      "llm_calls_real": 2,
+      "llm_attempts": 4,
+      "retries": 2,
+      "waits": [
+        1,
+        2
+      ],
+      "recovered": 1,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nHybrid search combines lexical and vector search results by first retrieving exact keyword matches via lexical search (page 5) and semantic matches via vector search using cosine similarity (page 5). The two result sets are merged and re-ranked using algorithms such as Reciprocal Rank Fusion or semantic re-ranking to produce a single, highly relevant list (page 7, page 6). This approach allows businesses to retrieve both exact and similar items, improving relevance across domains (page 6).\n\nReferences:\n- page 5 (vector, 0.627): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 7 (vector, 0.618): How to Implement Hybrid Search? Hybrid search requires combining different technologies: L...\n- page 6 (vector, 0.613): are applied to merge results. The result? Highly relevant and optimized search results. Wh...\n- page 10 (vector, 0.589): Not ideal if: You only need basic search functionality without AI. You don\u2019t have the infr...\n- page 6 (vector, 0.686): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n\nRequest ID: req-a749e346"
+    },
+    {
+      "id": "S4",
+      "scenario": "LLM returns invalid JSON once",
+      "request_id": "req-dcb8f065",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 4.0,
+      "llm_calls_real": 2,
+      "llm_attempts": 3,
+      "retries": 1,
+      "waits": [
+        1
+      ],
+      "recovered": 1,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nHybrid search combines lexical and vector search results by first retrieving exact keyword matches via lexical search (page 5) and semantic matches via vector search using cosine similarity (page 5). The two result sets are merged and re-ranked using algorithms such as Reciprocal Rank Fusion or semantic re-ranking to produce a single, highly relevant list (page 7, page 6). This approach allows businesses to retrieve both exact and similar items, improving relevance across domains (page 6).\n\nReferences:\n- page 5 (vector, 0.627): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 7 (vector, 0.618): How to Implement Hybrid Search? Hybrid search requires combining different technologies: L...\n- page 6 (vector, 0.613): are applied to merge results. The result? Highly relevant and optimized search results. Wh...\n- page 10 (vector, 0.589): Not ideal if: You only need basic search functionality without AI. You don\u2019t have the infr...\n- page 6 (vector, 0.686): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n\nRequest ID: req-dcb8f065"
+    },
+    {
+      "id": "S5",
+      "scenario": "LLM hangs once (timeout)",
+      "request_id": "req-69d9347e",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 7.9,
+      "llm_calls_real": 2,
+      "llm_attempts": 3,
+      "retries": 1,
+      "waits": [
+        1
+      ],
+      "recovered": 1,
+      "timeouts": 1,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 6 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nHybrid search merges lexical and vector results by first retrieving keyword matches via full\u2011text search and semantic matches via vector similarity, then fusing them with ranking algorithms such as Reciprocal Rank Fusion or semantic re\u2011ranking to produce a single, highly relevant list (page\u202f5, page\u202f6, page\u202f7).\n\nReferences:\n- page 7 (vector, 0.696): How to Implement Hybrid Search? Hybrid search requires combining different technologies: L...\n- page 5 (vector, 0.679): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 11 (vector, 0.651): Hybrid Search is Becoming the Standard Businesses are embracing hybrid search\u2014blending lex...\n- page 6 (vector, 0.574): are applied to merge results. The result? Highly relevant and optimized search results. Wh...\n- page 10 (vector, 0.515): Not ideal if: You only need basic search functionality without AI. You don\u2019t have the infr...\n- page 6 (vector, 0.571): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n\nRequest ID: req-69d9347e"
+    },
+    {
+      "id": "S6",
+      "scenario": "vector search hangs once (timeout)",
+      "request_id": "req-17af5e50",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 4.3,
+      "llm_calls_real": 2,
+      "llm_attempts": 2,
+      "retries": 1,
+      "waits": [
+        1
+      ],
+      "recovered": 1,
+      "timeouts": 1,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nHybrid search combines lexical and vector search results by first retrieving exact keyword matches via lexical search (page 5) and semantic matches via vector search using cosine similarity (page 5). The two result sets are merged and ranked using algorithms such as Reciprocal Rank Fusion or semantic re\u2011ranking to surface the most relevant information (page 7, page 6). This approach yields highly relevant, optimized search results across various data types (page 6).\n\nReferences:\n- page 5 (vector, 0.627): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 7 (vector, 0.618): How to Implement Hybrid Search? Hybrid search requires combining different technologies: L...\n- page 6 (vector, 0.613): are applied to merge results. The result? Highly relevant and optimized search results. Wh...\n- page 10 (vector, 0.589): Not ideal if: You only need basic search functionality without AI. You don\u2019t have the infr...\n- page 6 (vector, 0.686): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n\nRequest ID: req-17af5e50"
+    },
+    {
+      "id": "S7",
+      "scenario": "vector search down (all retries fail)",
+      "request_id": "req-4c12d7d4",
+      "expected": "complete",
+      "status": "complete",
+      "ok": true,
+      "seconds": 37.9,
+      "llm_calls_real": 7,
+      "llm_attempts": 7,
+      "retries": 8,
+      "waits": [
+        6.0,
+        2,
+        4,
+        1,
+        2,
+        4,
+        1,
+        4.0
+      ],
+      "recovered": 2,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [
+        {
+          "agent": "retriever",
+          "kind": "unavailable",
+          "message": "Unavailable: ConnectionError: simulated outage"
+        }
+      ],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(ERROR unavailable)",
+        "supervisor -> retriever_fallback (vector search failed)",
+        "retriever_fallback(keyword, 7 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ],
+      "output": "STATUS: complete\n\nHybrid search merges lexical and vector search results by first retrieving exact keyword matches via full\u2011text indexing, then retrieving semantically similar items via vector similarity (cosine similarity). The two result sets are merged and re\u2011ranked using techniques such as reciprocal rank fusion or semantic re\u2011ranking to produce a single ranked list that balances precision and relevance (page 5, page 6, page 8).\n\nReferences:\n- page 4 (keyword, 2): Which One is Best for Your Business? It depends on your needs: Need a fast, simple search?...\n- page 5 (keyword, 2): \u2192 Requires machine learning and sentence transformers. Vector Search \u2192 Needs vector indexi...\n- page 5 (keyword, 2): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 8 (keyword, 3): ChromaDB & Milvus \u2013 Advanced AI-powered vector search engines. Difficulty Level: Advanced ...\n- page 9 (keyword, 3): FAISS, Milvus. Example: An online fashion store using vector search to suggest similar-loo...\n- page 6 (keyword, 3): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n- page 1 (keyword, 2): Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about h...\n\nProblems handled: retriever: unavailable\n\nRequest ID: req-4c12d7d4"
+    },
+    {
+      "id": "S8",
+      "scenario": "designer LLM down (all retries fail)",
+      "request_id": "req-6001c221",
+      "expected": "partial",
+      "status": "partial",
+      "ok": true,
+      "seconds": 8.1,
+      "llm_calls_real": 1,
+      "llm_attempts": 5,
+      "retries": 3,
+      "waits": [
+        1,
+        2,
+        4
+      ],
+      "recovered": 0,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [
+        {
+          "agent": "designer",
+          "kind": "unavailable",
+          "message": "Unavailable: ConnectionError: simulated outage"
+        }
+      ],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(ERROR unavailable)",
+        "supervisor -> finalize (designer failed)",
+        "finalize"
+      ],
+      "output": "STATUS: partial\n\nSolution design failed. References found so far are listed below.\n\nReferences:\n- page 5 (vector, 0.627): Hybrid Search? Hybrid search combines lexicaland vector search. It finds exact matches whi...\n- page 7 (vector, 0.618): How to Implement Hybrid Search? Hybrid search requires combining different technologies: L...\n- page 6 (vector, 0.613): are applied to merge results. The result? Highly relevant and optimized search results. Wh...\n- page 10 (vector, 0.589): Not ideal if: You only need basic search functionality without AI. You don\u2019t have the infr...\n- page 6 (vector, 0.686): and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured ...\n\nProblems handled: designer: unavailable\n\nRequest ID: req-6001c221"
+    },
+    {
+      "id": "S9",
+      "scenario": "LLM daily quota gone (retry-after 1h)",
+      "request_id": "req-c35a51d3",
+      "expected": "fallback",
+      "status": "fallback",
+      "ok": true,
+      "seconds": 0.0,
+      "llm_calls_real": 0,
+      "llm_attempts": 1,
+      "retries": 0,
+      "waits": [],
+      "recovered": 0,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 1,
+      "errors": [
+        {
+          "agent": "analyst",
+          "kind": "rate_limit",
+          "message": "RateLimited: simulated daily quota"
+        }
+      ],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(ERROR rate_limit)",
+        "supervisor -> finalize (analyst failed)",
+        "finalize"
+      ],
+      "output": "STATUS: fallback\n\nThe assistant is temporarily unavailable and no matching pages were found. Please try again in a few minutes.\n\nProblems handled: analyst: rate_limit\n\nRequest ID: req-c35a51d3"
+    },
+    {
+      "id": "S10",
+      "scenario": "invalid API key (401)",
+      "request_id": "req-7e5bdbf6",
+      "expected": "fallback",
+      "status": "fallback",
+      "ok": true,
+      "seconds": 0.0,
+      "llm_calls_real": 0,
+      "llm_attempts": 1,
+      "retries": 0,
+      "waits": [],
+      "recovered": 0,
+      "timeouts": 0,
+      "cache_hits": 0,
+      "gave_up": 0,
+      "errors": [
+        {
+          "agent": "analyst",
+          "kind": "bad_request",
+          "message": "BadRequest: simulated 401 invalid API key"
+        }
+      ],
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(ERROR bad_request)",
+        "supervisor -> finalize (analyst failed)",
+        "finalize"
+      ],
+      "output": "STATUS: fallback\n\nThe assistant is temporarily unavailable and no matching pages were found. Please try again in a few minutes.\n\nProblems handled: analyst: bad_request\n\nRequest ID: req-7e5bdbf6"
+    }
+  ],
+  "fallback_deterministic": true
+}
