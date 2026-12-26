@@ -1,0 +1,11 @@
+# Local, non-production run: docker compose up --build
+services:
+  api:
+    build: .
+    image: search-agent-api:1.0
+    ports:
+      - "8000:8000"          # host:container
+    env_file: .env           # GROQ_API_KEY comes from here at run time, never from the image
+    environment:
+      APP_ENV: dev           # dev = /docs, /config, trace and fault simulation turned on
+      LOG_LEVEL: INFO

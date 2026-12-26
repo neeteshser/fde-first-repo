@@ -1,0 +1,461 @@
+[
+  {
+    "mode": "dev",
+    "check": "health",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.55,
+    "request_id": "req-9259313d",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 306
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "ready: index loaded, key set (not shown)",
+    "request": "GET /ready",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.05,
+    "request_id": "req-3dd1bc51",
+    "response": {
+      "ready": true,
+      "env": "dev",
+      "chunks": 49,
+      "llm_model": "openai/gpt-oss-20b",
+      "llm_key_set": true
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "unknown path",
+    "request": "GET /nope",
+    "expected": 404,
+    "got": 404,
+    "ok": true,
+    "seconds": 0.05,
+    "request_id": "req-ce77c5b1",
+    "response": {
+      "detail": "Not Found"
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "request id is returned",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.05,
+    "request_id": "req-e0c01554",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 307
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "client request id is kept",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.02,
+    "request_id": "client-123",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 307
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "odd request id is replaced",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.03,
+    "request_id": "req-dfc087b8",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 307
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "empty request -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.43,
+    "request_id": "req-a3b393fe",
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "String should have at least 3 characters",
+          "input": "",
+          "ctx": {
+            "min_length": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "too long request -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.07,
+    "request_id": "req-b367372c",
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_long",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "String should have at most 1000 characters",
+          "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "ctx": {
+            "max_length": 1000
+          }
+        }
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "missing field -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.04,
+    "request_id": "req-590a342d",
+    "response": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "Field required",
+          "input": {
+            "question": "hi"
+          }
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "question"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "hi"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "unknown field -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.03,
+    "request_id": "req-486f4c31",
+    "response": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "admin"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": true
+        }
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "docs page (dev only)",
+    "request": "GET /docs",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.03,
+    "request_id": "req-81aa8028",
+    "response": "\n    <!DOCTYPE html>\n    <html>\n    <head>\n    <meta name=\"viewport\" content=\"wi"
+  },
+  {
+    "mode": "dev",
+    "check": "config without secrets (dev only)",
+    "request": "GET /config",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.09,
+    "request_id": "req-0e145e17",
+    "response": {
+      "app_env": "dev",
+      "llm_model": "openai/gpt-oss-20b",
+      "llm_timeout": 25,
+      "llm_rate_limit_per_min": 20,
+      "cache_ttl_seconds": 3600,
+      "max_request_chars": 1000,
+      "pdf_path": "search_guide.pdf",
+      "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "log_level": "INFO"
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "ask: real answer (Groq)",
+    "request": "POST /ask",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 37.77,
+    "request_id": "req-f58629d4",
+    "response": {
+      "request_id": "req-f58629d4",
+      "status": "complete",
+      "answer": "Vector search is a search technique that converts text, images, or videos into high\u2011dimensional mathematical vectors and then finds the closest matching vectors in a vector database using similarity metrics such as cosine similarity or Euclidean distance (page 3). Unlike lexical search, it captures patterns and relationships in data, enabling semantic retrieval across modalities like images, videos, and voice (page 10). It powers recommendation systems, image search, and generative AI responses by merging search with AI (page 10).",
+      "references": [
+        {
+          "page": 3,
+          "source": "vector",
+          "score": 0.628,
+          "text": "Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it finds patterns and relationships in high-dimensional space. How it works: Converts text, images, or videos into mathematical vectors. Uses vector similarity search (e.g., cosine similarity, Euclidean distance). "
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.592,
+          "text": "AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d like humans, finding results based on meaning, not just words. The Rise of Vector Search & Vector Databases Vector search is set to become a core search technology. Why? Because it\u2019s more than just text. It "
+        },
+        {
+          "page": 1,
+          "source": "vector",
+          "score": 0.545,
+          "text": "with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge base, or a customer support system, choosing the right search method makes a huge difference. In this blog, we\u2019ll break down the key differences between lexical search vs. semantic search vs. vector sear"
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.624,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        },
+        {
+          "page": 4,
+          "source": "vector",
+          "score": 0.608,
+          "text": "due to machine learning search algorithms. Needs large language models (LLMs) to process queries. Vector Search \u2192 Can be fast with optimized vector indexing but requires vector databases (e.g., FAISS, Pinecone, ChromaDB). Use Cases Search Type Best For Not Ideal For Lexical Search Keyword-based sear"
+        }
+      ],
+      "problems": [],
+      "seconds": 36.96,
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "ask again: cache, 0 LLM calls",
+    "request": "POST /ask",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.49,
+    "request_id": "req-24720a24",
+    "response": {
+      "request_id": "req-24720a24",
+      "status": "complete",
+      "answer": "Vector search is a search technique that converts text, images, or videos into high\u2011dimensional mathematical vectors and then finds the closest matching vectors in a vector database using similarity metrics such as cosine similarity or Euclidean distance (page 3). Unlike lexical search, it captures patterns and relationships in data, enabling semantic retrieval across modalities like images, videos, and voice (page 10). It powers recommendation systems, image search, and generative AI responses by merging search with AI (page 10).",
+      "references": [
+        {
+          "page": 3,
+          "source": "vector",
+          "score": 0.628,
+          "text": "Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it finds patterns and relationships in high-dimensional space. How it works: Converts text, images, or videos into mathematical vectors. Uses vector similarity search (e.g., cosine similarity, Euclidean distance). "
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.592,
+          "text": "AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d like humans, finding results based on meaning, not just words. The Rise of Vector Search & Vector Databases Vector search is set to become a core search technology. Why? Because it\u2019s more than just text. It "
+        },
+        {
+          "page": 1,
+          "source": "vector",
+          "score": 0.545,
+          "text": "with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge base, or a customer support system, choosing the right search method makes a huge difference. In this blog, we\u2019ll break down the key differences between lexical search vs. semantic search vs. vector sear"
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.624,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        },
+        {
+          "page": 4,
+          "source": "vector",
+          "score": 0.608,
+          "text": "due to machine learning search algorithms. Needs large language models (LLMs) to process queries. Vector Search \u2192 Can be fast with optimized vector indexing but requires vector databases (e.g., FAISS, Pinecone, ChromaDB). Use Cases Search Type Best For Not Ideal For Lexical Search Keyword-based sear"
+        }
+      ],
+      "problems": [],
+      "seconds": 0.19,
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(vector, 5 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "simulate vector outage -> keyword",
+    "request": "POST /ask",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 15.26,
+    "request_id": "req-c272fa60",
+    "response": {
+      "request_id": "req-c272fa60",
+      "status": "complete",
+      "answer": "Semantic search uses AI and NLP to convert text into embeddings, recognizing synonyms, intent, and context, enabling it to understand meaning rather than just matching keywords (page 3). It employs sentence transformers and large language models like BERT or OpenAI embeddings to transform words into numerical representations of meaning, allowing the system to recognize synonyms and context-aware search (page 3). This approach enables smarter, more relevant results compared to lexical search (page 4).",
+      "references": [
+        {
+          "page": 2,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "1. Lexical Search (Keyword-based search) 2. Semantic Search (Context-based search) 3. Vector Search (Similarity-based search) Let\u2019s break them down one by one. 1. Lexical Search (Keyword-Based Search) The most traditional form of search, also called full-text search, matches the words you type with "
+        },
+        {
+          "page": 3,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "2. Semantic Search (Context-Based Search) Instead of just matching words, semantic search understands meaning. It\u2019s powered by AI and Natural Language Processing (NLP). How it works: Uses sentence transformers and large language models (LLMs) like BERT or OpenAI embeddings. Converts words into text "
+        },
+        {
+          "page": 4,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "Which One is Best for Your Business? It depends on your needs: Need a fast, simple search? \u2192 Lexical search works well. Want smarter, more relevant results? \u2192 Semantic search is the way to go. Looking for deep pattern recognition? \u2192 Vector search is your best bet. Sometimes, the best approach is a h"
+        },
+        {
+          "page": 1,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "Lexical vs. Semantic vs. Vector Search: Which One Delivers the Best Results? Think about how you search for information every day. You type in words, hit enter, and expect the best results. But have you ever wondered how search engines work? For years, keyword-based search (also called lexical searc"
+        },
+        {
+          "page": 1,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "doesn\u2019t understand meaning. If you search for \u201caffordable laptops,\u201d a traditional full-text search might only look for pages that contain those exact words. It won\u2019t recognize that \u201cbudget-friendly notebooks\u201d might mean the same thing. This is where semantic search and vector search come in. They do"
+        },
+        {
+          "page": 1,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge base, or a customer support system, choosing the right search method makes a huge difference. In this blog, we\u2019ll break down the key differences between lexical search vs. semantic search vs. vector sear"
+        }
+      ],
+      "problems": [
+        "retriever: unavailable"
+      ],
+      "seconds": 14.99,
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(question)",
+        "supervisor -> retriever (need references)",
+        "retriever(ERROR unavailable)",
+        "supervisor -> retriever_fallback (vector search failed)",
+        "retriever_fallback(keyword, 6 refs)",
+        "supervisor -> designer (need design)",
+        "designer(0 gaps)",
+        "supervisor -> finalize (done)",
+        "finalize"
+      ]
+    }
+  },
+  {
+    "mode": "dev",
+    "check": "simulate quota gone -> fallback",
+    "request": "POST /ask",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.11,
+    "request_id": "req-09d577d9",
+    "response": {
+      "request_id": "req-09d577d9",
+      "status": "fallback",
+      "answer": "The assistant can't generate an answer right now. These pages of the guide match your question and may help:",
+      "references": [
+        {
+          "page": 6,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "and scalable. Works for all types of data \u2192 Supports text, images, videos, and structured data. How Hybrid Search Works Hybrid search combines two ranking models: Lexical ranking \u2192 Uses keyword-based search with full-text search indexing. Semantic ranking \u2192 Uses vector similarity search powered by s"
+        },
+        {
+          "page": 7,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "How to Implement Hybrid Search? Hybrid search requires combining different technologies: Lexical Search Tools \u2192 Elasticsearch, OpenSearch, Solr Vector Databases \u2192 Pinecone, FAISS, Milvus, ChromaDB Machine Learning Models \u2192 Sentence Transformers, OpenAI embeddings Ranking Algorithms \u2192 Reciprocal Rank"
+        },
+        {
+          "page": 8,
+          "source": "keyword",
+          "score": 3.0,
+          "text": "ChromaDB & Milvus \u2013 Advanced AI-powered vector search engines. Difficulty Level: Advanced \u2013 Requires AI expertise and specialized databases . Hybrid Search (Keyword + Vector Search) What you need to know: Combining lexical and vector search results. Hybrid search ranking techniques like reciprocal r"
+        }
+      ],
+      "problems": [
+        "analyst: rate_limit"
+      ],
+      "seconds": 0.05,
+      "trace": [
+        "supervisor -> analyst (need spec)",
+        "analyst(ERROR rate_limit)",
+        "supervisor -> finalize (analyst failed)",
+        "finalize"
+      ]
+    }
+  }
+]

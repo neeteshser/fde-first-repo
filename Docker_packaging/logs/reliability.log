@@ -1,0 +1,23 @@
+{"ts": 1798308699.632, "request_id": "req-c0c5a801", "agent": "-", "event": "started", "request": "What is vector search?"}
+{"ts": 1798308699.645, "request_id": "req-c0c5a801", "agent": "analyst", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798308700.595, "request_id": "req-c0c5a801", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 1}
+{"ts": 1798308700.595, "request_id": "req-c0c5a801", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798308700.595, "request_id": "req-c0c5a801", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 1, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798308700.595, "request_id": "req-c0c5a801", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 1, "wait": 1}
+{"ts": 1798308701.597, "request_id": "req-c0c5a801", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 2}
+{"ts": 1798308701.6, "request_id": "req-c0c5a801", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798308701.601, "request_id": "req-c0c5a801", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 2, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798308701.601, "request_id": "req-c0c5a801", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 2, "wait": 2}
+{"ts": 1798308703.606, "request_id": "req-c0c5a801", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 3}
+{"ts": 1798308703.607, "request_id": "req-c0c5a801", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798308703.608, "request_id": "req-c0c5a801", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 3, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798308703.608, "request_id": "req-c0c5a801", "agent": "retriever", "event": "retry", "op": "vector_search", "attempt": 3, "wait": 4}
+{"ts": 1798308707.754, "request_id": "req-c0c5a801", "agent": "retriever", "event": "call", "op": "vector_search", "attempt": 4}
+{"ts": 1798308707.794, "request_id": "req-c0c5a801", "agent": "retriever", "event": "fault_injected", "op": "vector_search", "fault": "unavailable"}
+{"ts": 1798308707.798, "request_id": "req-c0c5a801", "agent": "retriever", "event": "error", "op": "vector_search", "attempt": 4, "kind": "unavailable", "retryable": true, "message": "ConnectionError: simulated outage"}
+{"ts": 1798308707.799, "request_id": "req-c0c5a801", "agent": "retriever", "event": "agent_failed", "kind": "unavailable", "message": "Unavailable: ConnectionError: simulated outage"}
+{"ts": 1798308707.841, "request_id": "req-c0c5a801", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798308707.842, "request_id": "req-c0c5a801", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798308707.843, "request_id": "req-c0c5a801", "agent": "retriever_fallback", "event": "call", "op": "keyword_search", "attempt": 1}
+{"ts": 1798308707.844, "request_id": "req-c0c5a801", "agent": "designer", "event": "call", "op": "llm", "attempt": 1}
+{"ts": 1798308708.823, "request_id": "req-c0c5a801", "agent": "finalize", "event": "finished", "status": "complete", "errors": 1}

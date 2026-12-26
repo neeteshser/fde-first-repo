@@ -1,0 +1,285 @@
+[
+  {
+    "mode": "prod",
+    "check": "health",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.85,
+    "request_id": "req-6f8934cb",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 316
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "ready: index loaded, key set (not shown)",
+    "request": "GET /ready",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.04,
+    "request_id": "req-02cfe722",
+    "response": {
+      "ready": true,
+      "env": "prod",
+      "chunks": 49,
+      "llm_model": "openai/gpt-oss-20b",
+      "llm_key_set": true
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "unknown path",
+    "request": "GET /nope",
+    "expected": 404,
+    "got": 404,
+    "ok": true,
+    "seconds": 0.08,
+    "request_id": "req-2d0ecfc5",
+    "response": {
+      "detail": "Not Found"
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "request id is returned",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.04,
+    "request_id": "req-50f9712a",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 317
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "client request id is kept",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.01,
+    "request_id": "client-123",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 317
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "odd request id is replaced",
+    "request": "GET /health",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 0.04,
+    "request_id": "req-3a11f642",
+    "response": {
+      "status": "ok",
+      "uptime_seconds": 317
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "empty request -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.32,
+    "request_id": "req-03446de2",
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "String should have at least 3 characters",
+          "input": "",
+          "ctx": {
+            "min_length": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "too long request -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.02,
+    "request_id": "req-7e0d509a",
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_long",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "String should have at most 1000 characters",
+          "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "ctx": {
+            "max_length": 1000
+          }
+        }
+      ]
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "missing field -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.03,
+    "request_id": "req-7c84de53",
+    "response": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "request"
+          ],
+          "msg": "Field required",
+          "input": {
+            "question": "hi"
+          }
+        },
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "question"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": "hi"
+        }
+      ]
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "unknown field -> 422",
+    "request": "POST /ask",
+    "expected": 422,
+    "got": 422,
+    "ok": true,
+    "seconds": 0.01,
+    "request_id": "req-12779d42",
+    "response": {
+      "detail": [
+        {
+          "type": "extra_forbidden",
+          "loc": [
+            "body",
+            "admin"
+          ],
+          "msg": "Extra inputs are not permitted",
+          "input": true
+        }
+      ]
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "docs hidden in prod",
+    "request": "GET /docs",
+    "expected": 404,
+    "got": 404,
+    "ok": true,
+    "seconds": 0.02,
+    "request_id": "req-500bc032",
+    "response": {
+      "detail": "Not Found"
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "config hidden in prod",
+    "request": "GET /config",
+    "expected": 404,
+    "got": 404,
+    "ok": true,
+    "seconds": 0.02,
+    "request_id": "req-e8810852",
+    "response": {
+      "detail": "Not Found"
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "simulate refused in prod",
+    "request": "POST /ask",
+    "expected": 400,
+    "got": 400,
+    "ok": true,
+    "seconds": 0.02,
+    "request_id": "req-ab3d9770",
+    "response": {
+      "detail": "simulate is only available when APP_ENV=dev"
+    }
+  },
+  {
+    "mode": "prod",
+    "check": "ask: real answer, no trace in prod",
+    "request": "POST /ask",
+    "expected": 200,
+    "got": 200,
+    "ok": true,
+    "seconds": 13.1,
+    "request_id": "req-fdbcc8d3",
+    "response": {
+      "request_id": "req-fdbcc8d3",
+      "status": "complete",
+      "answer": "Vector search is a search technique that converts content such as text, images, or videos into high\u2011dimensional mathematical vectors and then finds the closest matching vectors in a vector database using similarity metrics like cosine similarity or Euclidean distance. This allows search engines to retrieve results based on meaning and relationships rather than just keyword matches, enabling use cases such as recommendation systems, image and video search, and voice assistants (page 3, page 10).",
+      "references": [
+        {
+          "page": 3,
+          "source": "vector",
+          "score": 0.628,
+          "text": "Search) This is where search gets really smart. Vector search doesn\u2019t just find words\u2014it finds patterns and relationships in high-dimensional space. How it works: Converts text, images, or videos into mathematical vectors. Uses vector similarity search (e.g., cosine similarity, Euclidean distance). "
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.592,
+          "text": "AI responses by merging search with generative AI. This means search engines can now \u201cthink\u201d like humans, finding results based on meaning, not just words. The Rise of Vector Search & Vector Databases Vector search is set to become a core search technology. Why? Because it\u2019s more than just text. It "
+        },
+        {
+          "page": 1,
+          "source": "vector",
+          "score": 0.545,
+          "text": "with massive amounts of information. Whether it\u2019s an e-commerce website, an enterprise knowledge base, or a customer support system, choosing the right search method makes a huge difference. In this blog, we\u2019ll break down the key differences between lexical search vs. semantic search vs. vector sear"
+        },
+        {
+          "page": 10,
+          "source": "vector",
+          "score": 0.624,
+          "text": "engines (e.g., Netflix, Amazon) Companies are moving to vector databases like Pinecone, FAISS, Milvus, and ChromaDB for fast, accurate similarity matching using high-dimensional vectors."
+        },
+        {
+          "page": 4,
+          "source": "vector",
+          "score": 0.608,
+          "text": "due to machine learning search algorithms. Needs large language models (LLMs) to process queries. Vector Search \u2192 Can be fast with optimized vector indexing but requires vector databases (e.g., FAISS, Pinecone, ChromaDB). Use Cases Search Type Best For Not Ideal For Lexical Search Keyword-based sear"
+        }
+      ],
+      "problems": [],
+      "seconds": 13.05
+    }
+  }
+]

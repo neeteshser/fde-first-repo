@@ -1,0 +1,4 @@
+# Only for testing on your machine, not installed in the image.
+-r requirements.txt
+pytest==8.4.2
+httpx==0.28.1

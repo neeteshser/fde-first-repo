@@ -1,0 +1,18 @@
+# Never send these to the Docker build (they would end up in the image)
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+tests/
+*.md
+container_results*.json
+Dockerfile
+docker-compose.yml
+.dockerignore
+.git
+test_container.py
+requirements-dev.txt
