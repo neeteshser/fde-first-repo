@@ -3,3 +3,8 @@
 .env
 
 RAG_v1/GUIDE.md
+MCP_server/__pycache__
+MCP_server/GUIDE.md
+
+__pycache__/
+test-results.xml

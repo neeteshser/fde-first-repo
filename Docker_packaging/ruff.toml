@@ -1,0 +1,7 @@
+# Lint rules for CI: real bugs (F, B), style errors (E, W), import order (I)
+line-length = 120
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[lint]
+select = ["E", "F", "W", "B", "I"]

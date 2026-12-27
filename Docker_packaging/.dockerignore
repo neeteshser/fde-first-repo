@@ -16,3 +16,6 @@ docker-compose.yml
 .git
 test_container.py
 requirements-dev.txt
+ruff.toml
+pytest.ini
+.ruff_cache/

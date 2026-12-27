@@ -33,4 +33,4 @@ try:
     settings = Settings()
 except ValidationError as e:
     names = [str(err["loc"][0]).upper() for err in e.errors()]   # names only, never values
-    raise SystemExit(f"Config error: missing or invalid {names}. Pass them with --env-file or -e.")
+    raise SystemExit(f"Config error: missing or invalid {names}. Pass them with --env-file or -e.") from None
