@@ -1,6 +1,6 @@
 # For tests and CI only, not installed in the image.
 -r requirements.txt
-pytest==8.4.2
+pytest==9.2.0
 httpx==0.28.1
 ruff==0.17.8
 pip-audit==2.10.1
