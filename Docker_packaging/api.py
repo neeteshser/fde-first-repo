@@ -7,12 +7,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from config import settings
 import reliability as rel
+from config import settings
 
 rel.setup_logging(level=settings.log_level)       # JSON lines to stdout -> docker logs
-import tools                                       # noqa: E402  loads the PDF and the embeddings
-from graph import run                              # noqa: E402
+import tools  # noqa: E402  loads the PDF and the embeddings
+from graph import run  # noqa: E402
 
 tools._vector_search("warm up", 1)                 # first embedding is slow: pay it at startup, not on a request
 app = FastAPI(title="Search Agent API", version="1.0.0",

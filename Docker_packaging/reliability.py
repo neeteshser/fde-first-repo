@@ -1,16 +1,18 @@
-"""Reliability toolkit: request IDs, error types, retry with backoff, timeouts, rate limiting, caching, fault injection."""
+"""Reliability toolkit: request IDs, errors, retry + backoff, timeouts, rate limits, cache, fault injection."""
 import contextvars
 import copy
 import json
 import logging
 import os
 import re
+import sys
 import threading
 import time
 import uuid
 from collections import OrderedDict, deque
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
-import sys
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
+
 # =====================================================================
 # Step 5: request IDs + structured logs
 # =====================================================================
@@ -162,7 +164,7 @@ def with_timeout(fn, seconds):
     try:
         return future.result(timeout=seconds)
     except FutureTimeout:
-        raise Timeout(f"took longer than {seconds}s")
+        raise Timeout(f"took longer than {seconds}s") from None
 
 
 # =====================================================================

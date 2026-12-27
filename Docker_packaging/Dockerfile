@@ -12,7 +12,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # 1. dependencies first: Docker caches this layer until requirements.txt changes
-RUN pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+RUN pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 

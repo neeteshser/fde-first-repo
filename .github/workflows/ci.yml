@@ -1,0 +1,128 @@
+# CI for the Search Agent API (Docker_packaging/).
+# Runs on every pull request to main and every push to main. All 4 jobs must pass before merging.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["Docker_packaging/**", ".github/workflows/ci.yml"]
+  push:
+    branches: [main]
+    paths: ["Docker_packaging/**", ".github/workflows/ci.yml"]
+  workflow_dispatch:                      # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read                          # the jobs only read the code
+
+concurrency:                              # a new push cancels the old run of the same branch
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+  TORCH_VERSION: "2.16.0"
+  TORCH_INDEX: https://download.pytorch.org/whl/cpu
+
+defaults:
+  run:
+    working-directory: Docker_packaging
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: pip install ruff==0.17.8
+      - run: ruff check --output-format=github .      # problems show up as notes on the PR's code
+
+  test:
+    name: Tests (pytest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: Docker_packaging/requirements*.txt
+      - name: Cache the embedding model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-all-MiniLM-L6-v2
+      - name: Install dependencies
+        run: |
+          pip install torch==${{ env.TORCH_VERSION }} --index-url ${{ env.TORCH_INDEX }}
+          pip install -r requirements-dev.txt
+      - name: Run tests (no API key, no LLM calls)
+        run: pytest -q --junitxml=test-results.xml
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: Docker_packaging/test-results.xml
+
+  audit:
+    name: Dependency audit (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: Docker_packaging/requirements*.txt
+      - name: Install dependencies
+        run: |
+          pip install torch==${{ env.TORCH_VERSION }} --index-url ${{ env.TORCH_INDEX }}
+          pip install -r requirements-dev.txt
+      # Accepted risks: no fixed version exists yet and the vulnerable code is not used here.
+      #   chromadb  PYSEC-2026-311/3813/3814/3815: Chroma *server* auth/tenants; we run Chroma in-process, no server
+      #   orjson    PYSEC-2026-4403/4404/4405/4406: indirect dependency, never fed user input by our code
+      #   pillow    CVE-2026-137940: ImageMath; we don't process images
+      # Review again when fixes are released.
+      - name: Audit installed packages
+        run: |
+          pip-audit --progress-spinner off --skip-editable --desc \
+            --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3813 \
+            --ignore-vuln PYSEC-2026-3814 --ignore-vuln PYSEC-2026-3815 \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4404 \
+            --ignore-vuln PYSEC-2026-4405 --ignore-vuln PYSEC-2026-4406 \
+            --ignore-vuln CVE-2026-137940
+
+  docker:
+    name: Docker build + smoke test
+    needs: [lint, test]                   # only build an image from code that passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t search-agent-api:ci .
+      - name: Start container (dummy key, no LLM calls)
+        run: docker run -d --name api -p 8000:8000 -e GROQ_API_KEY=ci-dummy-key search-agent-api:ci
+      - name: Wait until healthy
+        run: |
+          for i in $(seq 1 60); do
+            curl -sf localhost:8000/health && exit 0
+            sleep 3
+          done
+          echo "container never became healthy"; exit 1
+      - name: Smoke test
+        run: |
+          curl -sf localhost:8000/ready | grep '"ready":true'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/docs)" = "404"        # prod by default
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/ask \
+            -H 'content-type: application/json' -d '{"request":""}')" = "422"
+          docker run --rm --entrypoint sh search-agent-api:ci -c 'test ! -e /app/.env'         # no secrets inside
+      - name: Container logs
+        if: always()
+        run: docker logs api

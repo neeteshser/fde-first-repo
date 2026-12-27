@@ -3,7 +3,7 @@ from typing import List, Literal
 from pydantic import BaseModel, Field
 
 from reliability import InvalidResponse, call
-from tools import llm, METHOD, vector_search, keyword_search
+from tools import METHOD, keyword_search, llm, vector_search
 
 
 # ---------- structured outputs ----------
