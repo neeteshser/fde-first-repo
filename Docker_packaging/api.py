@@ -23,7 +23,7 @@ SAFE_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
 
 
 class AskRequest(BaseModel, extra="forbid"):
-    request: str = Field(min_length=3, max_length=settings.max_request_chars)
+    request: str = Field(min_length=3, max_length=5000)
     simulate: Optional[Dict[str, List[Optional[str]]]] = Field(
         None, description='dev only: fault injection, e.g. {"llm": ["quota"]}')
 
