@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 import reliability as rel
 from config import settings
@@ -54,10 +55,12 @@ async def invalid_input(request: Request, exc: RequestValidationError):
     return error(422, "invalid_input", f"{where}: {first['msg']}", request)
 
 
-@app.exception_handler(HTTPException)
-async def http_error(request: Request, exc: HTTPException):
+@app.exception_handler(StarletteHTTPException)          # ours, and the framework's (unknown path, wrong method)
+async def http_error(request: Request, exc: StarletteHTTPException):
     code, _, message = str(exc.detail).partition(": ")
-    return error(exc.status_code, code, message or code, request)
+    if not message:                                        # "Not Found" -> not_found
+        code, message = code.lower().replace(" ", "_"), code
+    return error(exc.status_code, code, message, request)
 
 
 @app.exception_handler(Exception)

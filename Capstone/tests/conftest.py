@@ -36,6 +36,19 @@ def mcp():
     mcp_tools.stop()
 
 
+@pytest.fixture(scope="session")
+def client(mcp):
+    """The API through TestClient, using the shared MCP server (the lifespan would start a second one)."""
+    from fastapi.testclient import TestClient
+
+    import api
+    start, stop = api.mcp_tools.start, api.mcp_tools.stop
+    api.mcp_tools.start = api.mcp_tools.stop = lambda *a, **k: None
+    with TestClient(api.app, raise_server_exceptions=False) as c:
+        yield c
+    api.mcp_tools.start, api.mcp_tools.stop = start, stop
+
+
 class FakeLLM:
     """Stands in for Groq. Fixed Spec; drafts from a queue (so tests can send bad drafts)."""
     def __init__(self):

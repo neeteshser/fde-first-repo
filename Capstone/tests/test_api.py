@@ -1,20 +1,9 @@
 """API contract: endpoints, schemas, errors and sessions through FastAPI's TestClient."""
 import pytest
-from fastapi.testclient import TestClient
 
 import api
 
 REQ = {"requirement": "Bank wants an IVR menu and a callback when the wait is over 5 minutes."}
-
-
-@pytest.fixture(scope="module")
-def client(mcp):
-    """The app with the shared MCP server (the lifespan would start a second one)."""
-    start, stop = api.mcp_tools.start, api.mcp_tools.stop
-    api.mcp_tools.start = api.mcp_tools.stop = lambda *a, **k: None
-    with TestClient(api.app, raise_server_exceptions=False) as c:
-        yield c
-    api.mcp_tools.start, api.mcp_tools.stop = start, stop
 
 
 def test_health_and_ready(client):

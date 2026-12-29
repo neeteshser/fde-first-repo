@@ -9,7 +9,7 @@ Status = Literal["complete", "needs_review", "fallback", "out_of_scope"]
 
 
 # ---------- requests ----------
-class PlanRequest(BaseModel, extra="forbid"):
+class PlanRequest(BaseModel, extra="forbid", str_strip_whitespace=True):
     requirement: str = Field(min_length=10, max_length=settings.max_requirement_chars,
                              description="Business requirement, or a follow-up in an existing session",
                              examples=["Bank wants an English + Spanish IVR with callback when wait > 5 min"])
