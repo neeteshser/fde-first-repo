@@ -1,0 +1,39 @@
+{
+  "ivr": {"title": "IVR checklist", "items": [
+    {"step": "Map every phone number (POC) to a Studio script", "level": "basic"},
+    {"step": "Keep menus to four options or fewer, with a path to an agent", "level": "basic"},
+    {"step": "Record prompts for every supported language", "level": "basic"},
+    {"step": "Check business hours and holidays before queuing", "level": "basic"},
+    {"step": "Move shared logic into reusable sub-scripts", "level": "advanced"},
+    {"step": "Version every script change and keep a rollback version", "level": "advanced"}]},
+  "routing": {"title": "Routing checklist", "items": [
+    {"step": "Create skills per media type and language", "level": "basic"},
+    {"step": "Assign agents to skills with proficiency levels", "level": "basic"},
+    {"step": "Set a service level target per skill", "level": "basic"},
+    {"step": "Identify VIP callers early and raise their priority or use a VIP skill", "level": "advanced"},
+    {"step": "Configure overflow to a secondary skill or callback", "level": "advanced"}]},
+  "callback": {"title": "Queue callback checklist", "items": [
+    {"step": "Set the wait-time threshold that triggers the callback offer", "level": "basic"},
+    {"step": "Confirm and validate the callback number", "level": "basic"},
+    {"step": "Only offer callbacks that fit in business hours", "level": "basic"},
+    {"step": "Define retries for unanswered callbacks", "level": "advanced"},
+    {"step": "Report callbacks offered, accepted and completed", "level": "advanced"}]},
+  "compliance": {"title": "Recording and compliance checklist", "items": [
+    {"step": "Play a recording notice in every supported language", "level": "basic"},
+    {"step": "Set recording retention to match policy and law", "level": "basic"},
+    {"step": "Pause recording or use secure DTMF capture for card payments", "level": "basic"},
+    {"step": "Mask DTMF tones and keep card data out of variables and logs", "level": "advanced"},
+    {"step": "Restrict and audit recording playback", "level": "advanced"}]},
+  "integrations": {"title": "Integrations checklist", "items": [
+    {"step": "List every external system and the fields each call needs", "level": "basic"},
+    {"step": "Store API credentials securely, never in scripts", "level": "basic"},
+    {"step": "Set a timeout on every external call", "level": "basic"},
+    {"step": "Define what the caller hears when the API is down", "level": "advanced"},
+    {"step": "Pass IVR data to the agent screen pop", "level": "advanced"}]},
+  "go_live": {"title": "Go-live checklist", "items": [
+    {"step": "Test every menu path, language and failure case", "level": "basic"},
+    {"step": "Run UAT with supervisors and agents", "level": "basic"},
+    {"step": "Agree the cutover window and rollback plan", "level": "basic"},
+    {"step": "Load test for peak volume", "level": "advanced"},
+    {"step": "Watch service level and abandon rate after go-live", "level": "advanced"}]}
+}

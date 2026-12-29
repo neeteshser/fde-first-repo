@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CXone Implementation Assistant</title>
+<style>
+  :root { --ink: #1d2433; --muted: #5d6676; --line: #dde1e8; --bg: #f6f7f9; --accent: #2557d6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  textarea { width: 100%; min-height: 96px; padding: 12px; border: 1px solid var(--line); border-radius: 8px;
+             font: inherit; resize: vertical; }
+  .bar { display: flex; gap: 8px; align-items: center; margin: 8px 0 24px; flex-wrap: wrap; }
+  button { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent);
+           color: #fff; font: inherit; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .session { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+  .complete { background: #e3f4e8; color: #17663a; } .needs_review { background: #fff3d6; color: #8a5a00; }
+  .fallback { background: #fde8e8; color: #a12a2a; } .out_of_scope { background: #eceef2; color: #4a5160; }
+  h2 { font-size: 16px; margin: 16px 0 8px; }
+  ol { padding-left: 20px; } li { margin-bottom: 8px; }
+  .feature { color: var(--muted); font-size: 13px; }
+  .cite { font: 12px ui-monospace, monospace; background: #eef2fb; color: var(--accent); padding: 1px 6px;
+          border-radius: 4px; margin-left: 4px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .warn { color: #8a5a00; }
+  .error { color: #a12a2a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CXone Implementation Assistant</h1>
+  <p class="sub">Describe what the customer needs. Follow-up messages refine the same plan.</p>
+
+  <textarea id="req" placeholder="e.g. Bank wants an English and Spanish IVR, a callback when the wait is over 5 minutes, and VIP customers routed to senior agents."></textarea>
+  <div class="bar">
+    <button id="send">Draft plan</button>
+    <button id="reset" class="secondary">New session</button>
+    <span id="session" class="session">New session</span>
+  </div>
+  <div id="out"></div>
+</main>
+
+<script>
+let sessionId = null;
+const $ = (id) => document.getElementById(id);
+
+function el(tag, attrs = {}, ...kids) {           // builds elements with textContent: no HTML injection
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e[k] = v;
+  for (const k of kids) e.append(k);
+  return e;
+}
+
+function list(title, items, render) {
+  if (!items || !items.length) return "";
+  return el("div", {}, el("h2", { textContent: title }), el("ul", {}, ...items.map((i) => el("li", {}, render(i)))));
+}
+
+function show(d) {
+  const steps = el("ol", {}, ...d.steps.map((s) => el("li", {},
+    el("strong", { textContent: s.title }), " ", el("span", { className: "feature", textContent: s.cxone_feature }),
+    ...s.citations.map((c) => el("span", { className: "cite", textContent: c })),
+    el("div", { textContent: s.details }))));
+  const card = el("div", { className: "card" },
+    el("span", { className: "badge " + d.status, textContent: d.status.replace("_", " ") }),
+    el("span", { className: "meta", textContent: `  turn ${d.turn} · ${d.seconds}s · ${d.request_id}` }),
+    el("p", { textContent: d.summary }),
+    d.steps.length ? el("div", {}, el("h2", { textContent: "Plan" }), steps) : "",
+    list("Risks and gaps", d.risks, (r) => r),
+    list("Checklists", d.checklists, (c) => `${c.title}: ${c.items.join("; ")}`),
+    list("Sources", d.sources, (s) => `${s.id} — ${s.doc} › ${s.section}`),
+    list("Handled problems", d.warnings, (w) => el("span", { className: "warn", textContent: w })));
+  $("out").prepend(card);
+}
+
+async function send() {
+  const requirement = $("req").value.trim();
+  if (!requirement) return;
+  $("send").disabled = true;
+  $("send").textContent = "Working…";
+  try {
+    const r = await fetch("/v1/plans", { method: "POST", headers: { "Content-Type": "application/json" },
+                                         body: JSON.stringify({ requirement, session_id: sessionId }) });
+    const d = await r.json();
+    if (!r.ok) {
+      $("out").prepend(el("div", { className: "card error", textContent: `${d.error.code}: ${d.error.message}` }));
+      if (d.error.code === "session_not_found") reset();
+      return;
+    }
+    sessionId = d.session_id;
+    $("session").textContent = `Session ${sessionId} · turn ${d.turn}`;
+    $("req").value = "";
+    $("req").placeholder = "Follow-up, e.g. Also add web chat for the same customers.";
+    show(d);
+  } catch (e) {
+    $("out").prepend(el("div", { className: "card error", textContent: "Can't reach the API. Is it running?" }));
+  } finally {
+    $("send").disabled = false;
+    $("send").textContent = "Draft plan";
+  }
+}
+
+function reset() {
+  if (sessionId) fetch(`/v1/sessions/${sessionId}`, { method: "DELETE" });
+  sessionId = null;
+  $("session").textContent = "New session";
+  $("out").replaceChildren();
+}
+
+$("send").onclick = send;
+$("reset").onclick = reset;
+$("req").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {"id": "S1", "title": "Bank: bilingual IVR, callback, VIP routing, PCI",
+   "requirement": "Acme Bank wants an English and Spanish IVR. Customers can hear their balance from the core banking API. Offer a callback when the wait is over 5 minutes. VIP customers should go to senior agents. Calls are recorded and card payments must be PCI compliant."},
+  {"id": "S2", "title": "Follow-up in the same session: add web chat", "follow_up_of": "S1",
+   "requirement": "Also add a web chat channel for the same customers, routed to the same VIP agents."},
+  {"id": "S3", "title": "Retail: holiday peak, callback and go-live",
+   "requirement": "A retailer is moving its customer service line to CXone before the holiday peak. They need business hours and holiday messages, queue callback when it is busy, and a safe go-live with a rollback plan."},
+  {"id": "S4", "title": "Insurance: CRM screen pop and API fallback",
+   "requirement": "An insurer wants the IVR to identify callers from their phone number using the CRM API, show the customer record to the agent, and keep calls working if the CRM is down."},
+  {"id": "S5", "title": "Out of scope", "requirement": "Write me a short poem about the sea and the moon."},
+  {"id": "S6", "title": "Failure: language model unavailable (simulated)", "simulate": {"llm": ["quota"]},
+   "requirement": "Utility company wants an IVR menu and a callback when the wait is long."},
+  {"id": "S7", "title": "Failure: invalid input", "requirement": "short"}
+]
