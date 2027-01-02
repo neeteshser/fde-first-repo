@@ -16,6 +16,7 @@ Found during Day 28 validation (automated tests + live runs on 2026-12-29). 7 fi
 | DEF-08 | Drafter sometimes skips a stated need | Medium | AC-04, AC-02 live | Open |
 | DEF-09 | Some steps are weakly grounded or not asked for | Low | AC-01, AC-05, AC-09 live | Open |
 | DEF-10 | `customer` field is accepted but never used | Low | code review | Open |
+| DEF-11 | A follow-up's new need is never searched, so it's reported as not covered | High | Day 29 rehearsal | Fixed |
 
 ## Details
 
@@ -71,6 +72,11 @@ Found during Day 28 validation (automated tests + live runs on 2026-12-29). 7 fi
 - **Expected:** used in the plan, or not accepted at all.
 - **Actual:** accepted and then ignored.
 
+### DEF-11: Follow-up need not searched (High)
+- **Steps:** run the bank requirement, then in the same session: "Also add a go-live plan".
+- **Expected:** the plan adds a go-live step citing `go_live`.
+- **Actual:** only the first 6 spec queries were searched and the top 8 sources kept, so the new need (last in the spec) got no source and was listed as "not covered". The plan was unchanged.
+
 ## Resolution and re-test
 
 | ID | Fix | Proof |
@@ -82,6 +88,7 @@ Found during Day 28 validation (automated tests + live runs on 2026-12-29). 7 fi
 | DEF-05 | `str_strip_whitespace=True` on `PlanRequest` | test_negative bad requirement ×2 pass, 0 LLM calls |
 | DEF-06 | handler registered for Starlette's `HTTPException`, so 404/405 use `{"error": ...}` | test_negative unknown routes ×3 pass |
 | DEF-07 | fallback text now says "unavailable or gave an unusable answer" | code review |
+| DEF-11 | `retrieve` searches the follow-up text first and always keeps its hits (up to 8 + those) | live re-test: follow-up retrieves 9–10 sources and adds a go-live step citing `go_live#1`; 65 tests pass |
 
 Regression: before 54 passed / 10 failed → after 65 passed / 0 failed, lint clean (`evidence/regression_before.txt`, `evidence/regression_after.txt`).
 Live: before 5/11 → after 7/11 (`evidence/acceptance_before.md`, `ACCEPTANCE_RESULTS.md`). All security scenarios pass; the 4 remaining failures are DEF-08 and DEF-09. A second run of the same fixed code scored 10/11, so the score moves with the model's output.

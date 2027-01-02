@@ -89,15 +89,21 @@ def tool(name, local, **args):
 def retrieve(state):
     spec = state["spec"]
     queries = (spec.get("search_queries") or [])[:6] or [state["requirement"]]
-    found, warnings = {}, set()
-    for q in queries:
+    follow_up = state.get("turn", 1) > 1
+    if follow_up:                                  # search the new ask first, so it isn't crowded out
+        queries = [state["requirement"]] + queries
+    found, warnings, keep = {}, set(), set()
+    for i, q in enumerate(queries):
         hits, warn = tool("search_documents", lambda query, top_k: rag.search(query, top_k, vector=False), query=q,
                           top_k=PER_QUERY)
         warnings.update([warn] if warn else [])
+        if follow_up and i == 0:
+            keep = {h["id"] for h in hits}
         for h in hits:
             if h["id"] not in found or h["score"] > found[h["id"]]["score"]:
                 found[h["id"]] = h
-    sources = sorted(found.values(), key=lambda s: -s["score"])[:MAX_SOURCES]
+    ranked = sorted(found.values(), key=lambda s: (s["id"] not in keep, -s["score"]))
+    sources = ranked[:MAX_SOURCES + len(keep)]
 
     checklists = []
     for topic in dict.fromkeys(spec.get("checklist_topics", [])):          # unique, in order

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CXone Implementation Assistant: demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>section {
+  --navy: #0F1E3A;
+  --ink: #1B2A44;
+  --body: #3D4B63;
+  --muted: #5E6B80;
+  --paper: #F6F7FA;
+  --card: #FDFDFE;
+  --line: #D5DDEA;
+  --blue: #1A5FD0;
+  --orange: #C2561A;
+  --orange-light: #F29A5C;
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: var(--navy); color: #E8EDF6; }
+section.accent { background: var(--blue); color: #F6F7FA; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 96px; line-height: 1.05; font-weight: 700; color: #F6F7FA; }
+h2 { font-size: 64px; line-height: 1.1; font-weight: 700; color: var(--navy); margin-bottom: 56px; }
+h3 { font-size: 30px; line-height: 1.2; font-weight: 700; color: var(--navy); }
+.dark h2, .accent h2 { color: #F6F7FA; }
+.dark h3, .accent h3 { color: #F6F7FA; }
+
+p { margin: 0; font-size: 30px; line-height: 1.4; color: var(--body); }
+.dark p { color: #BCC8DC; }
+.accent p { color: #EAF0FB; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 16px; }
+.dark .eyebrow { color: var(--orange-light); }
+.accent .eyebrow { color: #FFD9BF; }
+.lead { font-size: 40px; line-height: 1.3; }
+.small { font-size: 24px; line-height: 1.4; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.foot p { font-size: 24px; color: var(--muted); }
+.dark .foot p { color: #8E9BB3; }
+.accent .foot p { color: #D6E2F7; }
+
+/* cards */
+.row { display: flex; gap: 40px; }
+.card { flex: 1; box-sizing: border-box; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; color: var(--blue); }
+.card .fix { font-size: 24px; line-height: 1.4; color: var(--ink); }
+.card .label { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); }
+
+/* cover */
+.cover-title { margin-top: 24px; margin-bottom: 40px; width: 1400px; }
+.cover-sub { font-size: 40px; line-height: 1.3; color: #BCC8DC; width: 1300px; }
+.cover-by { position: absolute; left: 128px; bottom: 128px; font-size: 30px; color: #E8EDF6; }
+.cover-bar { position: absolute; left: 128px; top: 96px; width: 120px; height: 8px; background: var(--orange-light); border-radius: 4px; }
+
+/* problem */
+.quote { flex: 1.1; box-sizing: border-box; background: var(--navy); border-radius: 20px; padding: 48px; display: flex; flex-direction: column; gap: 24px; }
+.quote .qlabel { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-light); }
+.quote .qtext { font-size: 32px; line-height: 1.45; color: #E8EDF6; }
+.pains { flex: 1; display: flex; flex-direction: column; gap: 32px; }
+.pain { display: flex; flex-direction: column; gap: 8px; border-left: 6px solid var(--blue); padding-left: 32px; }
+
+/* solution flow */
+.flow { display: flex; align-items: center; gap: 32px; }
+.in-card { width: 440px; box-sizing: border-box; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.out-card { flex: 1; box-sizing: border-box; background: var(--card); border: 3px solid var(--blue); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+.out-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+.out-item { display: flex; gap: 16px; align-items: flex-start; }
+.out-item x-icon { width: 36px; height: 36px; color: var(--blue); }
+.flow-arrow { width: 96px; height: 48px; background: var(--blue); }
+.facts { margin-top: 48px; display: flex; gap: 24px; }
+.pill { font-size: 24px; color: var(--ink); background: #E4EAF4; border-radius: 40px; padding: 12px 28px; }
+
+/* diagrams */
+.node { position: absolute; box-sizing: border-box; background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.node.key { border: 3px solid var(--blue); }
+.node.check { border: 3px solid var(--orange); }
+.node .desc { font-size: 24px; line-height: 1.35; color: var(--body); }
+.node .tag { font-size: 24px; font-weight: 600; color: var(--orange); }
+x-connector { color: #7A879C; border-width: 3px; }
+.note { position: absolute; font-size: 24px; color: var(--body); }
+.status-row { position: absolute; left: 128px; top: 800px; width: 1664px; display: flex; gap: 24px; align-items: center; }
+.status-row .small { color: var(--muted); }
+
+/* metrics */
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; }
+.stat { display: flex; flex-direction: column; gap: 12px; border-top: 6px solid var(--blue); padding-top: 32px; }
+.stat .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; line-height: 1; font-weight: 700; color: var(--navy); }
+.stat .what { font-size: 30px; font-weight: 600; color: var(--ink); }
+.stat .how { font-size: 24px; color: var(--muted); }
+.sub-facts { margin-top: 72px; font-size: 30px; color: var(--body); }
+
+/* contributions */
+.contrib { display: flex; gap: 56px; }
+.areas { flex: 1.4; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; }
+.area { display: flex; gap: 16px; align-items: center; }
+.area x-icon { width: 36px; height: 36px; color: var(--blue); }
+.area p { font-size: 30px; color: var(--ink); }
+.evidence { flex: 1; box-sizing: border-box; background: var(--navy); border-radius: 20px; padding: 48px; display: flex; flex-direction: column; gap: 32px; }
+.evidence .label { font-size: 24px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--orange-light); }
+.ev { display: flex; flex-direction: column; gap: 4px; }
+.ev .evn { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: #F6F7FA; }
+.ev .evt { font-size: 24px; color: #BCC8DC; }
+
+/* value */
+.vals { display: flex; gap: 40px; }
+.val { flex: 1; box-sizing: border-box; background: #2A6FDE; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.val x-icon { width: 48px; height: 48px; color: #FFD9BF; }
+.val .vt { font-size: 24px; line-height: 1.4; color: #F6F7FA; }
+.value-note { margin-top: 56px; font-size: 30px; color: #EAF0FB; }
+
+/* limits table */
+.limits-table { width: 1664px; font-size: 30px; color: var(--ink); }
+.limits-table th { color: var(--muted); font-weight: 600; }
+
+/* questions */
+.thanks { margin-top: auto; margin-bottom: auto; display: flex; flex-direction: column; gap: 32px; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.anim { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 120ms); }
+
+/* workflow loop */
+.loop-label { position: absolute; left: 860px; top: 712px; width: 550px; text-align: center; font-size: 24px; color: var(--orange); font-weight: 600; }
+.status-pill { font-size: 24px; color: var(--ink); background: #E4EAF4; border-radius: 40px; padding: 10px 24px; }
+
+
+html, body { margin: 0; background: #2B3445; }
+section { position: relative; width: 1920px; height: 1080px; overflow: hidden; margin: 0 auto 40px; }
+section aside { display: none; }
+x-shape, x-icon { display: inline-block; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-icon { background: currentColor; border-radius: 50%; flex: none; transform: scale(0.55); }
+.deck { transform-origin: top center; }
+table { border-collapse: collapse; }
+th, td { text-align: left; padding: 18px 24px 18px 0; border-bottom: 2px solid #D5DDEA; vertical-align: top; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: none; }
+  section { margin: 0; page-break-after: always; break-after: page; }
+  .anim { animation: none !important; }
+  .deck { transform: none !important; }
+}
+</style>
+</head><body>
+<div class="deck">
+<section id="cover" class="dark" data-transition="fade">
+<div class="cover-bar"></div>
+<div style="margin-top:auto; margin-bottom:auto;">
+<p class="eyebrow">Day 29 · Capstone demo</p>
+<h1 class="cover-title">CXone Implementation Assistant</h1>
+<p class="cover-sub">From a customer’s requirements to a cited implementation plan, in seconds.</p>
+</div>
+<p class="cover-by">Neetesh Kumar · January 2027</p>
+<aside>Title slide. Go straight to the problem; no agenda needed.</aside>
+</section>
+
+<section id="problem" data-transition="fade">
+<p class="eyebrow">The problem</p>
+<h2>Turning requirements into a CXone plan takes days</h2>
+<div class="row" style="gap:64px;">
+<div class="quote anim" style="--i:0">
+<p class="qlabel">What the customer sends</p>
+<p class="qtext">“Acme Bank wants an English and Spanish IVR, balance lookup from the core banking API, a callback when the wait is over 5 minutes, VIP routing to senior agents, and PCI-compliant recording.”</p>
+</div>
+<div class="pains">
+<div class="pain anim" style="--i:1"><h3>Manual</h3><p>Read it, search the docs and runbooks, map each need to a feature, write the plan.</p></div>
+<div class="pain anim" style="--i:2"><h3>Inconsistent</h3><p>Two engineers write two different plans.</p></div>
+<div class="pain anim" style="--i:3"><h3>Risky</h3><p>It’s easy to miss a compliance or go-live step.</p></div>
+</div>
+</div>
+<div class="foot"><p>CXone Implementation Assistant</p><p>2</p></div>
+<aside>When a customer buys CXone, they send their needs in plain language, like this bank example. An implementation engineer then reads it, searches the docs, maps each need to a CXone feature and writes a plan. It’s manual, slow and depends on who does it. Two engineers write two different plans, and it’s easy to miss a compliance step. So the question I worked on: can an AI assistant write the first draft, with every step linked to the docs, so the engineer reviews instead of starting from a blank page?</aside>
+</section>
+
+<section id="solution" data-transition="fade">
+<p class="eyebrow">The solution</p>
+<h2>Paste a requirement, get a cited draft plan</h2>
+<div class="flow">
+<div class="in-card anim" style="--i:0">
+<p class="label" style="font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#5E6B80;">Input</p>
+<h3>The customer’s requirement</h3>
+<p>Plain English, as they wrote it.</p>
+</div>
+<x-shape kind="arrow-right" class="flow-arrow anim" style="--i:1"></x-shape>
+<div class="out-card anim" style="--i:2">
+<p style="font-size:24px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#1A5FD0;">Output: a draft implementation plan</p>
+<div class="out-grid">
+<div class="out-item"><x-icon name="Search"></x-icon><p>The requirements it understood</p></div>
+<div class="out-item"><x-icon name="Link"></x-icon><p>Ordered steps, each citing a doc</p></div>
+<div class="out-item"><x-icon name="CheckCircle"></x-icon><p>Checklists, like go-live and PCI</p></div>
+<div class="out-item"><x-icon name="Warning"></x-icon><p>Risks and open questions</p></div>
+</div>
+</div>
+</div>
+<div class="facts anim" style="--i:3">
+<p class="pill">About 15 s median</p>
+<p class="pill">Follow-ups update the same plan</p>
+<p class="pill">Marks the plan for review when unsure</p>
+</div>
+<div class="foot"><p>CXone Implementation Assistant</p><p>3</p></div>
+<aside>I built the CXone Implementation Assistant. You paste the customer’s requirement, and in about 15 seconds you get a draft plan: the requirements it understood, ordered steps each with a citation, checklists like go-live and PCI, and the risks an engineer should check. You can ask a follow-up, like “also add web chat”, and it updates the same plan. If it isn’t sure, it marks the plan for review instead of guessing.</aside>
+</section>
+
+<section id="architecture" data-transition="fade">
+<p class="eyebrow">Architecture</p>
+<h2>One request, end to end</h2>
+<div class="node" style="left:128px; top:340px; width:280px; height:190px;"><h3>Web UI</h3><p class="desc">Paste a requirement</p></div>
+<div class="node" style="left:488px; top:340px; width:300px; height:190px;"><h3>FastAPI</h3><p class="desc">Validates input, one error format</p></div>
+<div class="node key" style="left:868px; top:340px; width:340px; height:190px;"><h3>Guard</h3><p class="desc">Blocks injection, removes cards, emails, phones</p></div>
+<div class="node key" style="left:1288px; top:340px; width:504px; height:190px;"><h3>LangGraph workflow</h3><p class="desc">analyse → retrieve → draft → validate → finalize</p></div>
+<div class="node" style="left:488px; top:640px; width:300px; height:190px;"><h3>Hybrid search</h3><p class="desc">23 doc sections, vector + keyword</p></div>
+<div class="node" style="left:868px; top:640px; width:340px; height:190px;"><h3>MCP server</h3><p class="desc">2 read-only tools: search docs, get checklist</p></div>
+<div class="node" style="left:1392px; top:640px; width:400px; height:190px;"><h3>Groq LLM</h3><p class="desc">gpt-oss-20b, with retry, timeout and a 1-hour cache</p></div>
+<x-connector x1="408" y1="435" x2="488" y2="435" head="end"></x-connector>
+<x-connector x1="788" y1="435" x2="868" y2="435" head="end"></x-connector>
+<x-connector x1="1208" y1="435" x2="1288" y2="435" head="end"></x-connector>
+<x-connector x1="1592" y1="530" x2="1592" y2="640" head="end"></x-connector>
+<x-connector x1="1380" y1="530" x2="1038" y2="640" head="end" route="elbow" turn="v 50"></x-connector>
+<x-connector x1="868" y1="735" x2="788" y2="735" head="end"></x-connector>
+<p class="note" style="left:128px; top:860px; width:1664px;"><b style="color:#C2561A;">Every layer has a fallback.</b> MCP down → search runs in-process. LLM down or out of quota → a keyword-based fallback plan.</p>
+<div class="foot"><p>CXone Implementation Assistant</p><p>4</p></div>
+<aside>Here’s how one request flows. The web page calls a FastAPI endpoint. Before anything touches the model, a guard removes card numbers, emails and phone numbers, and blocks prompt-injection attempts. Then the LangGraph workflow runs. It calls an MCP server with two read-only tools, which search our CXone docs with hybrid search, meaning and keywords together. The LLM is Groq’s gpt-oss-20b, called with retries, timeouts and a cache. The part I care most about: every layer has a fallback. If MCP is down, search runs locally. If the LLM is down, you still get a basic plan, clearly marked as a fallback.</aside>
+</section>
+
+<section id="workflow" data-transition="fade">
+<p class="eyebrow">Workflow</p>
+<h2>Five steps, and code checks the citations</h2>
+<div class="node" style="left:128px; top:380px; width:260px; height:240px;"><p class="tag">LLM</p><h3>analyse</h3><p class="desc">Text → structured spec</p></div>
+<div class="node" style="left:478px; top:380px; width:260px; height:240px;"><p class="tag">MCP</p><h3>retrieve</h3><p class="desc">Docs and checklists</p></div>
+<div class="node key" style="left:828px; top:380px; width:260px; height:240px;"><p class="tag">LLM</p><h3>draft</h3><p class="desc">Steps, each with a citation</p></div>
+<div class="node check" style="left:1178px; top:380px; width:260px; height:240px;"><p class="tag">Code, no LLM</p><h3>validate</h3><p class="desc">Is every citation a real retrieved doc?</p></div>
+<div class="node" style="left:1528px; top:380px; width:264px; height:240px;"><p class="tag">Code</p><h3>finalize</h3><p class="desc">Status and warnings</p></div>
+<x-connector x1="388" y1="500" x2="478" y2="500" head="end"></x-connector>
+<x-connector x1="738" y1="500" x2="828" y2="500" head="end"></x-connector>
+<x-connector x1="1088" y1="500" x2="1178" y2="500" head="end"></x-connector>
+<x-connector x1="1438" y1="500" x2="1528" y2="500" head="end"></x-connector>
+<svg style="position:absolute; left:940px; top:620px;" width="390" height="80" viewBox="0 0 390 80" aria-label="Loop arrow from validate back to draft: a failed check sends the plan back for one redraft"><path d="M368 0 V60 H18 V14" fill="none" stroke="#C2561A" stroke-width="3"/><polygon points="18,0 8,16 28,16" fill="#C2561A"/></svg>
+<p class="loop-label">Problems found → redraft once (max 2 drafts)</p>
+<div class="status-row"><p class="small">Statuses:</p><p class="status-pill">complete</p><p class="status-pill">needs_review</p><p class="status-pill">out_of_scope</p><p class="status-pill">fallback</p></div>
+<div class="foot"><p>CXone Implementation Assistant</p><p>5</p></div>
+<aside>The workflow has five steps. Analyse: the LLM turns the text into a structured spec. Retrieve: it calls the MCP tools for doc sections and checklists. Draft: the LLM writes the steps, and each one must cite a source. Validate is plain code, not AI: it checks every citation is a real document we retrieved. If not, it sends the draft back once. Finalize sets the status. A blocked injection goes straight to finalize without calling the model.</aside>
+</section>
+
+<section id="challenges" data-transition="fade">
+<p class="eyebrow">Challenges</p>
+<h2>Three problems I hit, and the fixes</h2>
+<div class="row">
+<div class="card anim" style="--i:0">
+<p class="num">01</p>
+<h3>Free-tier rate limits</h3>
+<p class="small">About 8k tokens a minute made runs slow or fail.</p>
+<p class="label">Fix</p>
+<p class="fix">Retry with backoff, timeouts, a 1-hour cache, and a fallback plan.</p>
+</div>
+<div class="card anim" style="--i:1">
+<p class="num">02</p>
+<h3>The model ignores the format</h3>
+<p class="small">Citations came back as [acd_routing#3] and failed validation.</p>
+<p class="label">Fix</p>
+<p class="fix">Clean citations in the draft step; validation sends bad drafts back once.</p>
+</div>
+<div class="card anim" style="--i:2">
+<p class="num">03</p>
+<h3>Untrusted customer text</h3>
+<p class="small">My tests showed injection and card numbers reaching the model.</p>
+<p class="label">Fix</p>
+<p class="fix">A guard blocks injection and removes cards, emails and phones first.</p>
+</div>
+</div>
+<div class="foot"><p>CXone Implementation Assistant</p><p>6</p></div>
+<aside>Three problems I hit. One: the free-tier LLM is rate-limited, about 8,000 tokens a minute, so I added retries, timeouts, a cache and a fallback plan. Two: the model wrote citations with brackets, which failed validation, so the draft step cleans them up and validation sends bad drafts back once. Three: customer text goes straight into a prompt. My own tests showed injection and card numbers getting through, so I added a guard that blocks injection and removes personal data before the model sees anything.</aside>
+</section>
+
+<section id="metrics" data-transition="fade">
+<p class="eyebrow">Quality and reliability</p>
+<h2>Measured, not claimed</h2>
+<div class="stats">
+<div class="stat anim" style="--i:0"><p class="big">65</p><p class="what">Automated tests passing</p><p class="how">Run in CI on every push, 13 of them security tests</p></div>
+<div class="stat anim" style="--i:1"><p class="big">7/11</p><p class="what">Live acceptance scenarios</p><p class="how">Up from 5/11 before my fixes; 5/5 safety scenarios pass</p></div>
+<div class="stat anim" style="--i:2"><p class="big">0</p><p class="what">Invented citations</p><p class="how">Code checks every citation against the retrieved docs</p></div>
+<div class="stat anim" style="--i:3"><p class="big">15.7 s</p><p class="what">Median time per plan</p><p class="how">17 live runs on the free tier; p90 33.7 s from rate-limit waits</p></div>
+</div>
+<p class="sub-facts anim" style="--i:4">11 defects found in my own validation, 8 fixed (both critical ones). LLM down → fallback plan, not an error.</p>
+<div class="foot"><p>Sources: Validation/evidence, ACCEPTANCE_RESULTS.md, DEFECTS.md</p><p>7</p></div>
+<aside>How do I know it works? 65 automated tests, run in CI on every push, including 13 security tests. On 11 live acceptance scenarios it passes 7, up from 5 before my fixes, and all 5 safety scenarios pass. Most importantly, zero invented citations: code checks every one. Median time is about 16 seconds on the free tier; the slow runs are rate-limit waits. The 4 failing scenarios are quality issues, not crashes.</aside>
+</section>
+
+<section id="contributions" data-transition="fade">
+<p class="eyebrow">My contributions</p>
+<h2>I built it end to end</h2>
+<div class="contrib">
+<div class="areas">
+<div class="area"><x-icon name="Settings"></x-icon><p>LangGraph workflow</p></div>
+<div class="area"><x-icon name="Chat"></x-icon><p>LLM agents and prompts</p></div>
+<div class="area"><x-icon name="Tool"></x-icon><p>MCP server and client</p></div>
+<div class="area"><x-icon name="Search"></x-icon><p>Hybrid RAG search</p></div>
+<div class="area"><x-icon name="Lock"></x-icon><p>Safety guard</p></div>
+<div class="area"><x-icon name="Lightning"></x-icon><p>Reliability layer</p></div>
+<div class="area"><x-icon name="Globe"></x-icon><p>FastAPI and web UI</p></div>
+<div class="area"><x-icon name="CheckCircle"></x-icon><p>65 automated tests</p></div>
+<div class="area"><x-icon name="Cloud"></x-icon><p>Docker and CI pipeline</p></div>
+<div class="area"><x-icon name="Book"></x-icon><p>Design docs and diagrams</p></div>
+</div>
+<div class="evidence">
+<p class="label">Evidence in the repo</p>
+<div class="ev"><p class="evn">39 commits</p><p class="evt">One per stage, Dec 13–28</p></div>
+<div class="ev"><p class="evn">54 → 65 passing</p><p class="evt">Tests before and after my fixes</p></div>
+<div class="ev"><p class="evn">11 found, 8 fixed</p><p class="evt">Defects from my own validation</p></div>
+</div>
+</div>
+<div class="foot"><p>CXone Implementation Assistant</p><p>8</p></div>
+<aside>Everything you saw, I built: the workflow, the MCP server, the search, the guard, the API and the tests. I used an AI coding assistant as a pair programmer; I typed, ran, debugged and tested every part myself. The evidence is in the repo: one commit per stage, 65 tests, and a defect log from my own validation. The part I’m proudest of is validation: I tested my own system like an outsider, found 11 defects including two critical security ones, and fixed 8 before this demo.</aside>
+</section>
+
+<section id="value" class="accent" data-transition="fade">
+<p class="eyebrow">Business value</p>
+<h2>Days of drafting become seconds, plus a review</h2>
+<div class="vals">
+<div class="val anim" style="--i:0"><x-icon name="Clock"></x-icon><h3>Speed</h3><p class="vt">The blank-page work is gone. The engineer reviews and decides instead of searching.</p></div>
+<div class="val anim" style="--i:1"><x-icon name="Verified"></x-icon><h3>Consistency</h3><p class="vt">Every plan uses the same docs and checklists, so steps like PCI aren’t forgotten.</p></div>
+<div class="val anim" style="--i:2"><x-icon name="GraduationCap"></x-icon><h3>Onboarding</h3><p class="vt">A new engineer gets a cited plan they can learn from.</p></div>
+</div>
+<p class="value-note anim" style="--i:3">Under 1¢ of LLM cost per plan (my estimate). The time saved is a hypothesis: the next step is a pilot to measure it.</p>
+<div class="foot"><p>Cost estimate: System_design/COST_LATENCY.md</p><p>9</p></div>
+<aside>What’s it worth? Today a requirement takes an engineer days to turn into a plan. With this, the first draft takes seconds, and the engineer’s time goes into reviewing. Three benefits: speed, consistency, and onboarding. It’s cheap to run: my estimate is under a cent of LLM cost per plan. The time saving isn’t measured yet; a pilot would time real projects with and without it.</aside>
+</section>
+
+<section id="limits" data-transition="fade">
+<p class="eyebrow">Limits and next steps</p>
+<h2>What it isn’t yet, and what’s next</h2>
+<table class="limits-table">
+<tr><th style="width:50%;">Limit today</th><th>Next step</th></tr>
+<tr><td>Knowledge base is 23 sections of sample training notes</td><td>Connect the official CXone documentation</td></tr>
+<tr><td>Sometimes skips a need; some steps weakly grounded</td><td>A coverage check in validation; a stronger model</td></tr>
+<tr><td>No login; sessions live in memory</td><td>Authentication and persistent sessions</td></tr>
+<tr><td>Free-tier LLM: a few plans a minute</td><td>A paid tier, then a pilot with real engineers</td></tr>
+</table>
+<p class="small" style="margin-top:40px; color:#5E6B80;">A human always approves the plan. The LLM has no tools of its own, so a missed injection can only produce a bad plan, not an action.</p>
+<div class="foot"><p>Full list: Validation/LIMITATIONS.md · open defects DEF-08, 09, 10</p><p>10</p></div>
+<aside>To be clear about what it isn’t yet. The knowledge base is sample training notes, not the official docs. The drafter sometimes skips a need, and some steps are weakly grounded, which is why a human always approves. There’s no login, sessions live in memory, and the free tier limits throughput. Next: real documentation, a coverage check, authentication and persistent sessions, a paid model, and a pilot to measure the time saved.</aside>
+</section>
+
+<section id="questions" class="dark">
+<div class="cover-bar"></div>
+<div class="thanks">
+<p class="eyebrow">Thank you</p>
+<h1>Questions?</h1>
+<p class="lead" style="color:#BCC8DC; width:1400px;">Code, tests and evidence are in the repo: Capstone/, Validation/ and Demo/.</p>
+</div>
+<aside>Thank you. Happy to take questions. If asked about something not covered: the full limitations list is in Validation/LIMITATIONS.md, and the metrics with sources are in Demo/METRICS.md.</aside>
+</section>
+
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+document.querySelectorAll('x-connector').forEach(c => {
+  const [x1, y1, x2, y2] = ['x1', 'y1', 'x2', 'y2'].map(a => +c.getAttribute(a));
+  let pts = [[x1, y1], [x2, y2]];
+  if (c.getAttribute('route') === 'elbow') { const m = (y1 + y2) / 2; pts = [[x1, y1], [x1, m], [x2, m], [x2, y2]]; }
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', 1920); svg.setAttribute('height', 1080);
+  svg.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none';
+  svg.innerHTML = '<defs><marker id="h" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">' +
+    '<path d="M0 0 L10 5 L0 10 z" fill="#7A879C"/></marker></defs>' +
+    `<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#7A879C" stroke-width="3" marker-end="url(#h)"/>`;
+  c.replaceWith(svg);
+});
+function fit() {
+  const d = document.querySelector('.deck');
+  if (matchMedia('print').matches) return;
+  const s = Math.min(1, (innerWidth - 40) / 1920);
+  d.style.transform = `scale(${s})`;
+  d.style.height = (d.scrollHeight * s) + 'px';
+}
+addEventListener('resize', fit); fit();
+</script>
+</body></html>
